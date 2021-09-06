@@ -11,48 +11,65 @@ void background(int c_) {
 void saveScreenAnimation(int col_) {
   background(black);
   int dStroke_ = 50;
-  float angle_ = PI * cos(millis() / 600.);
+  float angle_ = PI * cos(millis() / 250.);
 
-  float speed_ = cos(millis() / 333.);
+  float speed_ = cos(millis() / 200.);
 //  drawFillCircle((speed_*0.5 + 1) * widthPannel / 2., (speed_*0.5 + 1) * heightPannel / 2., abs(speed_) * widthPannel / 6., col_);
 //  drawFillCircle((speed_*0.5 + 1) * widthPannel / 2., (speed_*0.5 + 1) * heightPannel / 2., abs(speed_) * widthPannel / 6. - 60, black);
 
 //  drawSplitScreen(angle_, widthPannel/2., heightPannel/2., col_);
 //  drawFillCircle((speed_*0.5 + 1) * widthPannel / 2., (speed_*0.5 + 1) * heightPannel / 2., abs(speed_) * widthPannel / 6. - 60, black);
 
-  // drawThickLine(speed_ * PI/4., widthPannel*3./4., heightPannel/4., 20, col_);
+//   drawThickLine(speed_ * PI/4., widthPannel*3./4., heightPannel/4., 20, col_);
 //   drawThinLine(PI/4., speed_ * widthPannel/2., heightPannel/2., col_);
 
-//   drawThinSegment(widthPannel/2., heightPannel/2., angle_, 300, red);
-//   drawThinSegment(widthPannel/2., heightPannel/2., angle_ - PI/4., 300, green);
-//   drawThinSegment(widthPannel/2., heightPannel/2., angle_ - PI/2., 300, blue);
+   plasma();
+   drawRectangle(0, heightPannel*3/4., widthPannel, heightPannel*3/4., 0, black);
 
-   // For callibration
-//   setPixColorXY(dwX*10, dwX*10, red);
-//   setPixColorXY(widthPannel - dwX*10, dwX*10, green);
-//   setPixColorXY(dwX*10, heightPannel - dwX*10, blue);
-//   setPixColorXY(widthPannel - dwX*10, heightPannel - dwX*10, white);
+   /*
+   drawThickLine(0, widthPannel / 2., (cos(millis() / 666.) + 1) * heightPannel / 2., 10, col_);
+   drawThickLine(0, widthPannel / 2., (cos(millis() / 444.) + 1) * heightPannel / 2., 10, col_);
+   drawThickLine(PI / 2, (cos(millis() / 666.) + 1) * widthPannel / 2., heightPannel / 2., 20, col_);
+   drawThickLine(PI / 2, (cos(millis() / 555.) + 1) * widthPannel / 2., heightPannel / 2., 20, col_);
+   */
 
+   /*
+   drawFillCircle(widthPannel / 2., heightPannel*3/4., 300, white);
+   drawFillCircle(widthPannel / 2., heightPannel*3/4., 280, black);
+   */
+   
    // ---------------  CROSS
-   int crossThick_ = 400 * abs(speed_) + 100;
-   drawThinSegment(widthPannel/2 - crossThick_/2., heightPannel*5/6., PI/2., heightPannel*5/6., red);
-   drawThinSegment(widthPannel/2 - crossThick_/2., heightPannel*5/6. - crossThick_, -PI/2., heightPannel, green);
-   drawThinSegment(widthPannel/2 - crossThick_/2., heightPannel*5/6., PI, widthPannel/2 - crossThick_/2., blue);
-   drawThinSegment(widthPannel/2 - crossThick_/2., heightPannel*5/6. - crossThick_, PI, widthPannel/2 - crossThick_/2., white);
+   int crossThick_ = 300*abs(speed_) + 100;
 
-   drawThinSegment(widthPannel/2 + crossThick_/2., heightPannel*5/6., PI/2., heightPannel*5/6., red);
-   drawThinSegment(widthPannel/2 + crossThick_/2., heightPannel*5/6. - crossThick_, -PI/2., heightPannel, green);
-   drawThinSegment(widthPannel/2 + crossThick_/2., heightPannel*5/6., 0, widthPannel/2 - crossThick_/2., blue);
-   drawThinSegment(widthPannel/2 + crossThick_/2., heightPannel*5/6. - crossThick_, 0, widthPannel/2 - crossThick_/2., white);
+   // Mask
+   drawRectangle(widthPannel/2, 0, crossThick_, heightPannel, crossThick_/2., 0, 0, black);
+   drawRectangle(0, heightPannel*3/4., widthPannel, crossThick_, 0, crossThick_/2., 0, black);
+
+   // Line left
+   drawThinSegment(widthPannel/2 - crossThick_/2., heightPannel*3/4. + crossThick_/2., PI/2., heightPannel*3/4., white);
+   drawThinSegment(widthPannel/2 - crossThick_/2., heightPannel*3/4. - crossThick_/2., -PI/2., heightPannel, white);
+   drawThinSegment(widthPannel/2 - crossThick_/2., heightPannel*3/4. + crossThick_/2., PI, widthPannel/2 - crossThick_/2., white);
+   drawThinSegment(widthPannel/2 - crossThick_/2., heightPannel*3/4. - crossThick_/2., PI, widthPannel/2 - crossThick_/2., white);
+
+   // Line right
+   drawThinSegment(widthPannel/2 + crossThick_/2., heightPannel*3/4. + crossThick_/2., PI/2., heightPannel*3/4., white);
+   drawThinSegment(widthPannel/2 + crossThick_/2., heightPannel*3/4. - crossThick_/2., -PI/2., heightPannel, white);
+   drawThinSegment(widthPannel/2 + crossThick_/2., heightPannel*3/4. + crossThick_/2., 0, widthPannel/2 - crossThick_/2., white);
+   drawThinSegment(widthPannel/2 + crossThick_/2., heightPannel*3/4. - crossThick_/2., 0, widthPannel/2 - crossThick_/2., white);
    // ---------------  
 
-   drawRecangle(widthPannel/2. - 200, heightPannel/2. - 300, 400, 200, angle_, col_);
+   /*
+   // Rectangle
+   drawRectangle(widthPannel/2. - 200, heightPannel/2. - 300, 400, 200, angle_, col_);
 
-  /*drawThickLine(0, widthPannel / 2., (cos(millis() / 666.) + 1) * heightPannel / 2., 10, col_);
-  drawThickLine(0, widthPannel / 2., (cos(millis() / 444.) + 1) * heightPannel / 2., 10, col_);
-  drawThickLine(PI / 2, (cos(millis() / 666.) + 1) * widthPannel / 2., heightPannel / 2., 20, col_);
-  drawThickLine(PI / 2, (cos(millis() / 555.) + 1) * widthPannel / 2., heightPannel / 2., 20, col_);
-  */
+   // Segment offset
+   drawThinSegment(widthPannel/2., heightPannel/2., angle_, 400, 200, col_);
+   drawThinSegment(widthPannel/2., heightPannel/2., angle_ + PI/2., 400, 200, col_);
+
+   // Rectangle offset
+   drawRectangle(widthPannel/2. - 200, heightPannel/2. - 300, 400, 200, 200, 100, -angle_, white);
+   drawRectangle(widthPannel/2. - 200, heightPannel/2. - 300, 350, 150, 350/2., 150/2., -angle_, black);
+   */
 }
 
 void endGameAnimation(int col_) {

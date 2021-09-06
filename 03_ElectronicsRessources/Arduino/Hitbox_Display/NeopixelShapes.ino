@@ -97,7 +97,6 @@ void drawThinLine(float angle_, int shiftX0_, int shiftY0_, int c_) {
 
 // ---------------------------------------------------------------------------------------------------
 void drawThinSegment(int x0_, int y0_, float angle_, int len_, int c_) {
-  // Draw an inclined line, center by shiftX0_ and shiftY0, with a thickness of one pixel
   if (abs(cos(angle_)) > 0.001) {
     // Get ax+b=y from angle
     float a_ = tan(angle_);
@@ -113,11 +112,35 @@ void drawThinSegment(int x0_, int y0_, float angle_, int len_, int c_) {
   }
 }
 
-void drawRecangle(int x0_, int y0_, int w_, int h_, float angle_, int c_) {
+void drawThinSegment(int x0_, int y0_, float angle_, int len_, int dx_, int c_) {
+  /*
+    dx_ = offset, for example to generate the segment from the middle (with dx_ = len_/2.)
+  */
+  x0_ -= dx_ * cos(angle_);
+  y0_ -= dx_ * sin(angle_);
+  drawThinSegment(x0_, y0_, angle_, len_, c_);
+}
+
+void drawRectangle(int x0_, int y0_, int w_, int h_, float angle_, int c_) {
   for(int i=0; i<h_; i+=dwX) {
     int dx0_ = x0_ - i*sin(angle_);
     int dy0_ = y0_ + i*cos(angle_);
     drawThinSegment(dx0_, dy0_, angle_, w_, c_);
+  }
+}
+
+void drawRectangle(int x0_, int y0_, int w_, int h_, int dx_, int dy_, float angle_, int c_){
+  /*
+    dx_ = offset x before rotation
+    dy_ = offset y before rotation
+    example: use dx_ = w_/2. and dy_ = h_/2. to generate rectangle from its center
+  */
+  
+  for(int i=0; i<h_; i+=dwX) {
+    int di_ = i - dy_;
+    int dx0_ = x0_ - di_*sin(angle_);
+    int dy0_ = y0_ + di_*cos(angle_);
+    drawThinSegment(dx0_, dy0_, angle_, w_, dx_, c_);
   }
 }
 // ---------------------------------------------------------------------------------------------------
