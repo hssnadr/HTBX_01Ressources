@@ -11,12 +11,48 @@ void background(int c_) {
 void saveScreenAnimation(int col_) {
   background(black);
   int dStroke_ = 50;
-  float angle_ = PI * cos(millis() / 2000.);
+  float angle_ = PI * cos(millis() / 600.);
 
-  drawThickLine(0, widthPannel / 2., (cos(millis() / 666.) + 1) * heightPannel / 2., 10, col_);
+  float speed_ = cos(millis() / 333.);
+//  drawFillCircle((speed_*0.5 + 1) * widthPannel / 2., (speed_*0.5 + 1) * heightPannel / 2., abs(speed_) * widthPannel / 6., col_);
+//  drawFillCircle((speed_*0.5 + 1) * widthPannel / 2., (speed_*0.5 + 1) * heightPannel / 2., abs(speed_) * widthPannel / 6. - 60, black);
+
+//  drawSplitScreen(angle_, widthPannel/2., heightPannel/2., col_);
+//  drawFillCircle((speed_*0.5 + 1) * widthPannel / 2., (speed_*0.5 + 1) * heightPannel / 2., abs(speed_) * widthPannel / 6. - 60, black);
+
+  // drawThickLine(speed_ * PI/4., widthPannel*3./4., heightPannel/4., 20, col_);
+//   drawThinLine(PI/4., speed_ * widthPannel/2., heightPannel/2., col_);
+
+//   drawThinSegment(widthPannel/2., heightPannel/2., angle_, 300, red);
+//   drawThinSegment(widthPannel/2., heightPannel/2., angle_ - PI/4., 300, green);
+//   drawThinSegment(widthPannel/2., heightPannel/2., angle_ - PI/2., 300, blue);
+
+   // For callibration
+//   setPixColorXY(dwX*10, dwX*10, red);
+//   setPixColorXY(widthPannel - dwX*10, dwX*10, green);
+//   setPixColorXY(dwX*10, heightPannel - dwX*10, blue);
+//   setPixColorXY(widthPannel - dwX*10, heightPannel - dwX*10, white);
+
+   // ---------------  CROSS
+   int crossThick_ = 400 * abs(speed_) + 100;
+   drawThinSegment(widthPannel/2 - crossThick_/2., heightPannel*5/6., PI/2., heightPannel*5/6., red);
+   drawThinSegment(widthPannel/2 - crossThick_/2., heightPannel*5/6. - crossThick_, -PI/2., heightPannel, green);
+   drawThinSegment(widthPannel/2 - crossThick_/2., heightPannel*5/6., PI, widthPannel/2 - crossThick_/2., blue);
+   drawThinSegment(widthPannel/2 - crossThick_/2., heightPannel*5/6. - crossThick_, PI, widthPannel/2 - crossThick_/2., white);
+
+   drawThinSegment(widthPannel/2 + crossThick_/2., heightPannel*5/6., PI/2., heightPannel*5/6., red);
+   drawThinSegment(widthPannel/2 + crossThick_/2., heightPannel*5/6. - crossThick_, -PI/2., heightPannel, green);
+   drawThinSegment(widthPannel/2 + crossThick_/2., heightPannel*5/6., 0, widthPannel/2 - crossThick_/2., blue);
+   drawThinSegment(widthPannel/2 + crossThick_/2., heightPannel*5/6. - crossThick_, 0, widthPannel/2 - crossThick_/2., white);
+   // ---------------  
+
+   drawRecangle(widthPannel/2. - 200, heightPannel/2. - 300, 400, 200, angle_, col_);
+
+  /*drawThickLine(0, widthPannel / 2., (cos(millis() / 666.) + 1) * heightPannel / 2., 10, col_);
   drawThickLine(0, widthPannel / 2., (cos(millis() / 444.) + 1) * heightPannel / 2., 10, col_);
   drawThickLine(PI / 2, (cos(millis() / 666.) + 1) * widthPannel / 2., heightPannel / 2., 20, col_);
   drawThickLine(PI / 2, (cos(millis() / 555.) + 1) * widthPannel / 2., heightPannel / 2., 20, col_);
+  */
 }
 
 void endGameAnimation(int col_) {
@@ -70,103 +106,6 @@ void grid(int c_) {
   for (int i = 0; i <= widthPannel; i += dwX) {
     for (int j = 0; j <= heightPannel; j += 2 * dhY) {
       setPixColorXY(i, j, c_);
-    }
-  }
-}
-
-//-----------------------------------------------------
-//---------------- GEOMETRIC SHAPES -------------------
-//-----------------------------------------------------
-void drawFillCircle(int cx_, int cy_, int r_,  int c_ ) {
-  // Draw a circle: center (cx_, cy_) radius (r_) color (c_)
-  for (int i = dwX * int((cx_ - r_) / float(dwX)); i <= dwX * int((cx_ + r_) / float(dwX)) + 1; i += dwX) {
-    for (int j = dhY * int((cy_ - r_) / float(dhY)); j <= dhY * int((cy_ + r_) / float(dhY)) + 1; j += dhY) {
-      if (pow(i - cx_, 2) + pow(j - cy_, 2) <= pow(r_, 2)) {
-        setPixColorXY(i, j, c_);
-      }
-    }
-  }
-}
-
-void drawThinCircle(int cx_, int cy_, int r_,  int strokeWeight_, int c_ ) {
-  // Draw a circle: center (cx_, cy_) radius (r_) color (c_) stroke weight (strokeWeight_)
-  for (int i = dwX * int((cx_ - r_) / float(dwX)); i <= dwX * int((cx_ + r_) / float(dwX)) + 1; i += dwX) {
-    for (int j = dhY * int((cy_ - r_) / float(dhY)); j <= dhY * int((cy_ + r_) / float(dhY)) + 1; j += dhY) {
-      if (pow(i - cx_, 2) + pow(j - cy_, 2) - pow(r_, 2) <= strokeWeight_) {
-        setPixColorXY(i, j, c_);
-      }
-    }
-  }
-}
-
-void drawSplitScreen(float angle_, int shiftX0_, int shiftY0_, int c_) {
-  // Split the screen with a line (inclined) and fill part above the line (use angle+=PI to fill part under the line)
-  if (abs(cos(angle_)) > 0.001) {
-    // Get ax+b=y from angle
-    float a_ = tan(angle_);
-    for (int i = -shiftX0_; i < widthPannel - shiftX0_; i += dwX) {
-      if (cos(angle_) > 0) {
-        for (int j = a_ * i; j < heightPannel - shiftY0_; j += dhY) {
-          setPixColorXY(i + shiftX0_, j + shiftY0_, c_);
-        }
-      }
-      else {
-        for (int j = a_ * i; j >= -shiftY0_; j -= dhY) {
-          setPixColorXY(i + shiftX0_, j + shiftY0_, c_);
-        }
-      }
-    }
-  }
-  else {
-    if (sin(angle_) > 0) {
-      for (int i = 0; i < shiftX0_; i += dwX) {
-        for (int j = 0; j < heightPannel; j += dhY) {
-          setPixColorXY(i, j, c_);
-        }
-      }
-    }
-    else {
-      for (int i = shiftX0_; i < widthPannel; i += dwX) {
-        for (int j = 0; j < heightPannel; j += dhY) {
-          setPixColorXY(i, j, c_);
-        }
-      }
-    }
-  }
-}
-
-void drawThickLine(float angle_, int shiftX0_, int shiftY0_, int strokeWeight_, int c_) {
-  // Draw an inclined line, center by shiftX0_ and shiftY0, with a thickness of strokeWeight_
-  if (abs(cos(angle_)) > 0.001) {
-    // Get ax+b=y from angle
-    float a_ = tan(angle_);
-    for (int i = -shiftX0_; i < widthPannel - shiftX0_; i += dwX) {
-      for (int j = a_ * i - int(strokeWeight_ / (2.*cos(angle_))); j < a_ * i + int(strokeWeight_ / (2.*cos(angle_))); j++) {
-        setPixColorXY(i + shiftX0_, j + shiftY0_, c_);
-      }
-    }
-  }
-  else {
-    for (int i = shiftX0_ - int(strokeWeight_ / 2.); i < shiftX0_ + int(strokeWeight_ / 2.); i += dwX) {
-      for (int j = 0; j < heightPannel; j += dhY) {
-        setPixColorXY(i, j, c_);
-      }
-    }
-  }
-}
-
-void drawThinLine(float angle_, int shiftX0_, int shiftY0_, int c_) {
-  // Draw an inclined line, center by shiftX0_ and shiftY0, with a thickness of one pixel
-  if (abs(cos(angle_)) > 0.001) {
-    // Get ax+b=y from angle
-    float a_ = tan(angle_);
-    for (int i = -shiftX0_; i < widthPannel - shiftX0_; i += dwX) {
-      setPixColorXY(i + shiftX0_, a_ * i + shiftY0_, c_);
-    }
-  }
-  else {
-    for (int j = 0; j < heightPannel; j += dhY) {
-      setPixColorXY(shiftX0_, j, c_);
     }
   }
 }

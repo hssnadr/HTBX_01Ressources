@@ -9,13 +9,16 @@
 #define nStrip 5               // number of led strips ensembles (one ensemble per teensy pin, see library examples for pin connections)
 #define nPix COLS*ROWS         // total number of leds
 #define nPixStrip nPix/nStrip  // number of pixel per strip
-int colorStrip[COLS * ROWS];   // array to store current pixel color values
 
 // Pannel dimensions
 #define dwX 16                 // width between pixels in millimeters
 #define dhY 35                 // height between pixels in millimeters
 #define widthPannel COLS*dwX   // width of the led pannel in millimeters
 #define heightPannel ROWS*dhY  // height of the led pannel in millimeters
+
+// Screen refresh rate
+elapsedMillis timerScrRefresh;
+int dlyScrRefresh = 15;         // time in millisecond to refresh led pannel
 
 //--------------------------------
 //--------- OCTOWS2811 -----------
@@ -30,9 +33,7 @@ OctoWS2811 leds(nPixStrip, displayMemory, drawingMemory, config);
 //--------- UTILITIES ------------
 //--------------------------------
 // Led display variables
-boolean isConnected = false;    // if false led pannel is not refreshed (avoid serial connection issues)
-long timerLedShow0;             // time reference to refresh led pannel display
-int timeScreenRefresh = 10;           // time in millisecond to refresh led pannel
+boolean isConnected = false;    // (unused?) if false led pannel is not refreshed (avoid serial connection issues)
 
 // Serial buffer
 char buff[20];                  // buffer to store incoming messages
@@ -77,7 +78,6 @@ void setup() {
   // Initialize led strips
   leds.begin();
   leds.show();
-  timerLedShow0 = millis();    // initialize display timer
 }
 
 void loop() {
@@ -112,7 +112,7 @@ void loop() {
   //float speed_ = millis() / 2000;
   //myColor = getColorReference(cos(speed_) * 255, sin(speed_) * 255, (1 - cos(speed_)) * 255);
 
-  int speed_ = millis() / 10000;
+  int speed_ = millis() / 250;
   int curColIndex_ = speed_ % 4;
   switch(curColIndex_) {
     case 0:
@@ -163,8 +163,8 @@ void loop() {
   //----------- DISPLAY ------------
   //--------------------------------
   // Display new led pattern
-  if (millis() - timerLedShow0 > timeScreenRefresh) {
+  if(timerScrRefresh >= dlyScrRefresh){
     leds.show();
-    timerLedShow0 = millis();
+    timerScrRefresh = 0;
   }
 }

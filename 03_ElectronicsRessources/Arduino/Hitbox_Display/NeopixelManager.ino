@@ -17,7 +17,7 @@ int getPixIndex(int x_, int y_) {
   x_ /= dwX; // get X index
   y_ /= dhY; // get Y index
 
-  if (y_ % 2 != 0) {
+  if (y_ % 2 == 0) {
     x_ = COLS - x_ - 1; // X direction varies from one row to another since the grid is made as a "snake"
   }
   y_ = ROWS - y_ - 1;   // the "snake" goes from up to down on the bag while its Y coordinate goes from down to up
