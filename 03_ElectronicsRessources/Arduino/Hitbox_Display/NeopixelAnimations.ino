@@ -24,9 +24,10 @@ void saveScreenAnimation(int col_) {
 //   drawThinLine(PI/4., speed_ * widthPannel/2., heightPannel/2., col_);
 
    plasma();
-   drawRectangle(0, heightPannel*3/4., widthPannel, heightPannel*3/4., 0, black);
+//   drawRectangle(0, heightPannel*3/4., widthPannel, heightPannel*3/4., 0, black);
 
    /*
+   // Hitbox screensaver
    drawThickLine(0, widthPannel / 2., (cos(millis() / 666.) + 1) * heightPannel / 2., 10, col_);
    drawThickLine(0, widthPannel / 2., (cos(millis() / 444.) + 1) * heightPannel / 2., 10, col_);
    drawThickLine(PI / 2, (cos(millis() / 666.) + 1) * widthPannel / 2., heightPannel / 2., 20, col_);
@@ -37,9 +38,12 @@ void saveScreenAnimation(int col_) {
    drawFillCircle(widthPannel / 2., heightPannel*3/4., 300, white);
    drawFillCircle(widthPannel / 2., heightPannel*3/4., 280, black);
    */
+
    
+   /*
    // ---------------  CROSS
    int crossThick_ = 300*abs(speed_) + 100;
+   // int crossThick_ = 200;
 
    // Mask
    drawRectangle(widthPannel/2, 0, crossThick_, heightPannel, crossThick_/2., 0, 0, black);
@@ -57,6 +61,7 @@ void saveScreenAnimation(int col_) {
    drawThinSegment(widthPannel/2 + crossThick_/2., heightPannel*3/4. + crossThick_/2., 0, widthPannel/2 - crossThick_/2., white);
    drawThinSegment(widthPannel/2 + crossThick_/2., heightPannel*3/4. - crossThick_/2., 0, widthPannel/2 - crossThick_/2., white);
    // ---------------  
+  */
 
    /*
    // Rectangle
@@ -91,11 +96,11 @@ void endGameAnimation(int col_) {
 void hitDisplay(int col_) {
   if (millis() - timerHit0 < timeHitDisplay) {
     for (int i = COLS / 2 - 6; i < COLS / 2 + 6; i++) {
-      int pix_ = getPixIndex(i * dwX, dhY);
+      int pix_ = getPixIndex(i, 1);
       setPixColor(pix_, col_);
     }
     for (int i = COLS / 2 - 6 ; i < COLS / 2 + 6 ; i++) {
-      int pix_ = getPixIndex(i * dwX, (ROWS - 2) * dhY);
+      int pix_ = getPixIndex(i, ROWS - 2);
       setPixColor(pix_, col_);
     }
   }
@@ -103,11 +108,11 @@ void hitDisplay(int col_) {
     if (isHit) {
       // turn off hit display only once after hit is over
       for (int i = COLS / 2 - 6; i < COLS / 2 + 6; i++) {
-        int pix_ = getPixIndex(i * dwX, dhY); // sedonc led strip
+        int pix_ = getPixIndex(i, 1); // sedonc led strip
         setPixColor(pix_, black);
       }
       for (int i = COLS / 2 - 6; i < COLS / 2 + 6; i++) {
-        int pix_ = getPixIndex(i * dwX, (ROWS - 2) * dhY);
+        int pix_ = getPixIndex(i, ROWS - 2);
         setPixColor(pix_, black);
       }
       isHit = false ;

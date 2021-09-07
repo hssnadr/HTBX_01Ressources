@@ -1,3 +1,8 @@
+/*
+   ref gaussian: https://www.alanzucconi.com/2015/09/09/understanding-the-gaussian-distribution/
+   lib gaussian: https://github.com/ivanseidel/Gaussian/blob/master/examples/GaussianRandomPlot/GaussianRandomPlot.ino
+*/
+
 #include <OctoWS2811.h> // reference: http://www.pjrc.com/teensy/td_libs_OctoWS2811.html
 
 //--------------------------------
@@ -78,6 +83,8 @@ void setup() {
   // Initialize led strips
   leds.begin();
   leds.show();
+
+  delay(1000);
 }
 
 void loop() {
@@ -114,7 +121,7 @@ void loop() {
 
   int speed_ = millis() / 250;
   int curColIndex_ = speed_ % 4;
-  switch(curColIndex_) {
+  switch (curColIndex_) {
     case 0:
       myColor = blue;
       break;
@@ -131,12 +138,13 @@ void loop() {
       myColor = green;
       break;
   }
-  
+
 
   // SAVE SCREEN ANIMATION
   if (millis() - timerSaveScreen0 > delSavModeActiv) {
     isGrid = false ; // turn off grid
-    saveScreenAnimation(myColor);
+    // saveScreenAnimation(myColor);
+    drawDiamondSquares();
   }
 
   // GRID ANIMATION
@@ -163,7 +171,7 @@ void loop() {
   //----------- DISPLAY ------------
   //--------------------------------
   // Display new led pattern
-  if(timerScrRefresh >= dlyScrRefresh){
+  if (timerScrRefresh >= dlyScrRefresh) {
     leds.show();
     timerScrRefresh = 0;
   }

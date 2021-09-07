@@ -38,6 +38,9 @@ inline uint8_t fastCosineCalc( uint16_t preWrapVal)
 
 void plasma() {
   frameCount++ ;
+
+  float speed_ = cos(millis() / 5000.);
+  
   uint16_t t = fastCosineCalc((42 * frameCount) / 100); //time displacement - fiddle with these til it looks good...
   uint16_t t2 = fastCosineCalc((35 * frameCount) / 100);
   uint16_t t3 = fastCosineCalc((38 * frameCount) / 100);
@@ -53,15 +56,18 @@ void plasma() {
     }
     for (uint8_t x = 0; x < COLS ; x++) {
       //Calculate 3 seperate plasma waves, one for each color channel
+      
       uint8_t r = fastCosineCalc(((x << 3) + (t >> 1) + fastCosineCalc((t2 + (y << 3)))));
-      uint8_t g = fastCosineCalc(((y << 3) + t + fastCosineCalc(((t3 >> 2) + (x << 3)))));
-      uint8_t b = fastCosineCalc(((y << 3) + t2 + fastCosineCalc((t + x + (g >> 2)))));
+      // uint8_t b = fastCosineCalc(( (-abs(speed_)*0.5) * ((y << 3) + (t >> 1)) + fastCosineCalc((t2 + (x << 3))/2.)));
+      // uint8_t g = fastCosineCalc(((y << 3) + t + fastCosineCalc(((t3 >> 2) + (x << 3)))));
+      // uint8_t b = fastCosineCalc(((y << 3) + t2 + fastCosineCalc((t + x + (g >> 2)))));
       //uncomment the following to enable gamma correction
-      //r=pgm_read_byte_near(exp_gamma+r);
+      // r=pgm_read_byte_near(exp_gamma+r);
       //g=pgm_read_byte_near(exp_gamma+g);
       //b=pgm_read_byte_near(exp_gamma+b);
       // leds.setPixel(pixelIndex, ((r/4 << 16) | (g/4 << 8) | b/4));
-      leds.setPixel(pixelIndex, ((r/5 << 16) | (0 << 8) | b/5));
+
+      leds.setPixel(pixelIndex, ((r/5 << 16) | (0 << 8) | 0/5));
       pixelIndex += left2Right;
     }
   }

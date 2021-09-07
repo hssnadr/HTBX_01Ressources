@@ -8,15 +8,14 @@ void setPixColor(int pix_, int col_) {
 
 void setPixColorXY(int x_, int y_, int c_) {
   // Set color for one pixel using its XY space coordinates (in millimeters)
+  // Calculate the pixel index into the whole strip from its coordinates in millimeters
+  x_ /= dwX; // get X index
+  y_ /= dhY; // get Y index
   int pix_ = getPixIndex(x_, y_);
   setPixColor(pix_, c_);
 }
 
 int getPixIndex(int x_, int y_) {
-  // Calculate the pixel index into the whole strip from its coordinates in millimeters
-  x_ /= dwX; // get X index
-  y_ /= dhY; // get Y index
-
   if (y_ % 2 == 0) {
     x_ = COLS - x_ - 1; // X direction varies from one row to another since the grid is made as a "snake"
   }
