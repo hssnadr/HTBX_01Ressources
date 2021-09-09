@@ -75,6 +75,11 @@ int timeEndGame = 1200;        // duration of the animation in millisecond
 long timerEndGame0;
 boolean switchToSaveMode = false ; // if true, switch to save screen after end game animation
 
+//--------------------
+// TEST
+long timerClouds0;
+//--------------------
+
 void setup() {
   // Initialize serial communication
   Serial.begin(38400);
@@ -84,7 +89,8 @@ void setup() {
   leds.begin();
   leds.show();
 
-  delay(1000);
+  timerClouds0 = millis();
+  setMapDiamondSquares();
 }
 
 void loop() {
@@ -144,8 +150,19 @@ void loop() {
   if (millis() - timerSaveScreen0 > delSavModeActiv) {
     isGrid = false ; // turn off grid
     // saveScreenAnimation(myColor);
-    drawDiamondSquares();
   }
+
+  // -------------------------------------------
+  // TEST CLOUDS
+  int ellaps_ = millis() - timerClouds0;
+  if (ellaps_ > 2000) {
+    setMapDiamondSquares();
+    timerClouds0 = millis();
+  }
+  float speed2_ = abs(sin(PI * ellaps_ / 2000.));
+  drawDiamondSquares(speed2_);
+    
+  // -------------------------------------------
 
   // GRID ANIMATION
   if (isGrid) {
@@ -153,19 +170,19 @@ void loop() {
   }
 
   // END GAME ANIMATION
-  if (millis() - timerEndGame0 < timeEndGame) {
-    endGameAnimation(myColor);
-  }
-  else {
-    // Switch to save mode after end game
-    if (switchToSaveMode) {
-      background(black);
-      switchToSaveMode = false ;
-    }
-  }
+//  if (millis() - timerEndGame0 < timeEndGame) {
+//    endGameAnimation(myColor);
+//  }
+//  else {
+//    // Switch to save mode after end game
+//    if (switchToSaveMode) {
+//      background(black);
+//      switchToSaveMode = false ;
+//    }
+//  }
 
   // HIT DISPLAY
-  hitDisplay(magenta);
+  // hitDisplay(magenta);
 
   //--------------------------------
   //----------- DISPLAY ------------
