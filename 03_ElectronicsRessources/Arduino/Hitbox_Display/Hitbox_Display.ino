@@ -2,7 +2,7 @@
    ref gaussian: https://www.alanzucconi.com/2015/09/09/understanding-the-gaussian-distribution/
    lib gaussian: https://github.com/ivanseidel/Gaussian/blob/master/examples/GaussianRandomPlot/GaussianRandomPlot.ino
 */
-
+#include <Arduino.h>
 #include <OctoWS2811.h> // reference: http://www.pjrc.com/teensy/td_libs_OctoWS2811.html
 
 //--------------------------------
