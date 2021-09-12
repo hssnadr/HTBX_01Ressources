@@ -1,26 +1,30 @@
+#ifndef _MATRIXTEXTURE_H_
+#define _MATRIXTEXTURE_H_
+
+#include <Arduino.h>
+#include "ArrayUtilities.h"
+#include "NeopixelUtilities.h"
+
 class MatrixTexture
 {
   private:
-    double random_range;
-    double min_val;
-    double max_val;
+    int color;
+    int rows;
+    int cols;
+    float ** mapShade;
+    int ** mapColor;
+    bool isShine = false;
+    double timeShine0;
 
-    double ** dsMap;
-    int mapSize;
-
-    int range;
-
-    void resetMap();
+    int getShadedColor(float shade_);
 
   public:
-    MatrixTexture(double ** map_, int sizeMap_, int color_);
+    MatrixTexture(int color_, int rows_, int cols_);
     ~MatrixTexture();
-
-    double ** processMap();
-    void _on_start();
-    void _on_end();
-    void diamondStep(int, int);
-    void squareStep(int, int);
-
-    double dRand(double dMin, double dMax);
+    void setShadeMap(float **mapShade_);
+    void update();
+    void trigShine();
+    int getColorPoint(int indRow_, int indCol_);
 };
+
+#endif /* _MATRIXTEXTURE_H_ */

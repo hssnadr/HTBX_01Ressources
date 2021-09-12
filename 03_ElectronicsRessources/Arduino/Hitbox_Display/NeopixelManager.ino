@@ -28,3 +28,21 @@ int getPixIndex(int x_, int y_) {
 int getColorReference(int red_, int green_, int blue_){
   return (red_ << 16) | (green_ << 8) | blue_;
 }
+
+// Returns the red component
+int Red(int color)
+{
+  return (color >> 16) & 0xFF;
+}
+
+// Returns the green component
+int Green(int color)
+{
+  return (color >> 8) & 0xFF;
+}
+
+// Returns the blue component
+int Blue(int color)
+{
+  return color & 0xFF;
+}

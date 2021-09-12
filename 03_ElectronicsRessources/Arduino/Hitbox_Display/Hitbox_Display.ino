@@ -3,6 +3,7 @@
    lib gaussian: https://github.com/ivanseidel/Gaussian/blob/master/examples/GaussianRandomPlot/GaussianRandomPlot.ino
 */
 #include <Arduino.h>
+#include <elapsedMillis.h>
 #include <OctoWS2811.h> // reference: http://www.pjrc.com/teensy/td_libs_OctoWS2811.html
 
 //--------------------------------
@@ -49,14 +50,14 @@ int bufIndex = 0;               // index of the last received character
 //--------------------------------
 // Led colors
 #define BRIGHTNESS 255
-#define black   ((0 << 16) | (0 << 8) | 0)        // ((RED << 16) | (GREEN << 8) | BLUE)
-#define white   ((255 << 16) | (255 << 8) | 255)
-#define red   ((255 << 16) | (5 << 8) | 5)
-#define green   ((0 << 16) | (250 << 8) | 30)
-#define yellow  ((200 << 16) | (175 << 8) | 0)
-#define blue ((0 << 16) | (0 << 8) | 255)
-#define magenta ((220 << 16) | (0 << 8) | 220)
-int myColor = green;
+#define BLACK0   ((0 << 16) | (0 << 8) | 0)        // ((RED << 16) | (GREEN << 8) | BLUE)
+#define WHITE255   ((255 << 16) | (255 << 8) | 255)
+#define RED   ((255 << 16) | (5 << 8) | 5)
+#define GREEN   ((0 << 16) | (250 << 8) | 30)
+#define YELLOW ((200 << 16) | (175 << 8) | 0)
+#define BLUE ((0 << 16) | (0 << 8) | 255)
+#define MAGENTA ((220 << 16) | (0 << 8) | 220)
+int myColor = GREEN;
 
 // Save screen animation mode
 long timerSaveScreen0;         // time reference to launch save screen
@@ -90,7 +91,7 @@ void setup() {
   leds.show();
 
   timerClouds0 = millis();
-  setMapDiamondSquares();
+  drawRGBClouds();
 }
 
 void loop() {
@@ -129,19 +130,19 @@ void loop() {
   int curColIndex_ = speed_ % 4;
   switch (curColIndex_) {
     case 0:
-      myColor = blue;
+      myColor = BLUE;
       break;
     case 1:
-      myColor = green;
+      myColor = GREEN;
       break;
     case 2:
-      myColor = red;
+      myColor = RED;
       break;
     case 3:
-      myColor = yellow;
+      myColor = YELLOW;
       break;
     default:
-      myColor = green;
+      myColor = GREEN;
       break;
   }
 
@@ -156,11 +157,11 @@ void loop() {
   // TEST CLOUDS
   int ellaps_ = millis() - timerClouds0;
   if (ellaps_ > 2000) {
-    setMapDiamondSquares();
+    // setMapDiamondSquares();
     timerClouds0 = millis();
   }
   float speed2_ = abs(sin(PI * ellaps_ / 2000.));
-  drawDiamondSquares(speed2_);
+  // drawDiamondSquares(speed2_);
     
   // -------------------------------------------
 

@@ -31,7 +31,7 @@ void setPixelRGBColorFromSerial(char buff_[20]) {
 
   // Reset save mode timer and turn off grid
   if(millis() - timerSaveScreen0 > delSavModeActiv){ 
-    background(black);
+    background(BLACK0);
   }
   timerSaveScreen0 = millis(); // reset save mode timer
   isGrid = false ;             // turn off grid
@@ -59,18 +59,18 @@ void getSerialCommand(char buff_[20]) {
     //Serial.println("connected");
   }
   if (msg_ == "disconnect") {
-    background(black);
+    background(BLACK0);
     isConnected = false;
     //Serial.println("disconnected");
   }
   if (msg_ == "turnoff") {
-    background(black);
+    background(BLACK0);
   }
   if (msg_ == "savemode") {
     timerSaveScreen0 = millis() - delSavModeActiv; // active save mode
   }
   if (msg_ == "dispgrid") {
-    background(black);
+    background(BLACK0 );
     isGrid = true ;
   }
   if (msg_ == "endgame") {

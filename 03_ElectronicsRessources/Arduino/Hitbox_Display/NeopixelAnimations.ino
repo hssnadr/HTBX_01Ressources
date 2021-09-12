@@ -9,7 +9,7 @@ void background(int c_) {
 //------------------ ANIMATIONS -----------------------
 //-----------------------------------------------------
 void saveScreenAnimation(int col_) {
-  background(black);
+  background(BLACK0);
   int dStroke_ = 50;
   float angle_ = PI * cos(millis() / 250.);
 
@@ -78,7 +78,7 @@ void saveScreenAnimation(int col_) {
 }
 
 void endGameAnimation(int col_) {
-  background(black);
+  background(BLACK0);
   float coef_ = (millis() - timerEndGame0) / ((float)timeEndGame);
   coef_ = map(coef_, 0, 1, -0.1, 1.1);
   
@@ -109,11 +109,11 @@ void hitDisplay(int col_) {
       // turn off hit display only once after hit is over
       for (int i = COLS / 2 - 6; i < COLS / 2 + 6; i++) {
         int pix_ = getPixIndex(i, 1); // sedonc led strip
-        setPixColor(pix_, black);
+        setPixColor(pix_, BLACK0);
       }
       for (int i = COLS / 2 - 6; i < COLS / 2 + 6; i++) {
         int pix_ = getPixIndex(i, ROWS - 2);
-        setPixColor(pix_, black);
+        setPixColor(pix_, BLACK0);
       }
       isHit = false ;
     }
@@ -121,7 +121,7 @@ void hitDisplay(int col_) {
 }
 
 void grid(int c_) {
-  background(black);
+  background(BLACK0);
   drawThickLine(PI / 2, (cos(millis() / 666.) + 1) * widthPannel / 2., heightPannel / 2., 20, c_);
   drawThickLine(PI / 2, (cos(millis() / 555.) + 1) * widthPannel / 2., heightPannel / 2., 20, c_);
 
