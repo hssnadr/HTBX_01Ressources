@@ -6,22 +6,23 @@
 #include <time.h>
 #include <unistd.h>
 #include "ArrayUtilities.h"
+#include <Arduino.h> // for serial debug
 
 class DiamondSquare
 {
   private:
-    double ** dsMap;
+    float ** dsMap;
     float ** dsMapFloat;
     int mapSize;
     int range;
     
     void diamondStep(int, int);
     void squareStep(int, int);
-    double dRand(double dMin, double dMax);
+    float dRand(float dMin, float dMax);
     void remapToFloats();
 
   public:
-    DiamondSquare(double ** array_, int s);
+    DiamondSquare(float ** array_, int s);
     ~DiamondSquare();
 
     float ** processMap();

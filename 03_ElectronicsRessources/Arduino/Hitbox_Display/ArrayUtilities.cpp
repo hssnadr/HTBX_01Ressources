@@ -1,4 +1,5 @@
 #include "ArrayUtilities.h"
+#include <Arduino.h> // for serial debug
 
 int getIntsMin(int *array_, int size_)
 {
@@ -130,6 +131,38 @@ float ** initFloats2(int rows_, int cols_)
   return floats2_;
 }
 
+float getFloats2Min(float **array_, int rows_, int cols_)
+{
+  float min_ = array_[0][0];
+  for (int i = 0; i < cols_; i++)
+  {
+    for (int j = 0; j < rows_; j++)
+    {
+      if (min_ > array_[i][j])
+      {
+        min_ = array_[i][j];
+      }
+    }
+  }
+  return min_;
+}
+
+float getFloats2Max(float **array_, int rows_, int cols_)
+{
+  float max_ = array_[0][0];
+  for (int i = 0; i < cols_; i++)
+  {
+    for (int j = 0; j < rows_; j++)
+    {
+      if (max_ < array_[i][j])
+      {
+        max_ = array_[i][j];
+      }
+    }
+  }
+  return max_;
+}
+
 //--------------------------------------------------
 //--------------------------------------------------
 
@@ -139,8 +172,9 @@ double ** initDoubles2(int rows_, int cols_)
   for (int i = 0; i < cols_; i++)
   {
     doubles2_[i] = new double[rows_];
-    for (int j = 0; j < rows_; j++)
-      doubles2_[i][j] = 0.0;
+    for (int j = 0; j < rows_; j++) {
+      doubles2_[i][j] = 0.0f;
+    }
   }
   return doubles2_;
 }

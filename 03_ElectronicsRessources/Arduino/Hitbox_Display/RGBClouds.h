@@ -5,6 +5,7 @@
 #include "MatrixTexture.h"
 #include "ArrayUtilities.h"
 #include <vector>
+#include <math.h>
 
 class RGBClouds
 {

@@ -4,11 +4,20 @@
 
 #include "DiamondSquare.h"
 
-DiamondSquare::DiamondSquare(double **array_, int s)
+DiamondSquare::DiamondSquare(float **array_, int s)
 {
+  Serial.println("Enter DS Constructor");
+  
   this->dsMap = array_;
   this->mapSize = s;
   this->range = 5;
+
+  Serial.print(this->dsMap[0][0]);
+  Serial.print("\t");
+  Serial.print(this->mapSize);
+  Serial.print("\t");
+  Serial.print(this->range);
+  Serial.println("");
 }
 
 DiamondSquare::~DiamondSquare()
@@ -37,8 +46,7 @@ float **DiamondSquare::processMap()
     diamondStep(sideLength, halfSide);
   }
   this->remapToFloats();
-
-  return this->dsMapFloat;
+  return this->dsMap;
 }
 
 /**
@@ -50,11 +58,11 @@ void DiamondSquare::diamondStep(int sideLength, int halfSide)
   {
     for (int y = (x + halfSide) % sideLength; y < this->mapSize - 1; y += sideLength)
     {
-      double avg = this->dsMap[(x - halfSide + this->mapSize - 1) % (this->mapSize - 1)][y] +
+      float avg = this->dsMap[(x - halfSide + this->mapSize - 1) % (this->mapSize - 1)][y] +
                    this->dsMap[(x + halfSide) % (this->mapSize - 1)][y] +
                    this->dsMap[x][(y + halfSide) % (this->mapSize - 1)] +
                    this->dsMap[x][(y - halfSide + this->mapSize - 1) % (this->mapSize - 1)];
-      avg /= 4.0 + this->dRand(-this->range, this->range);
+      avg /= 4.0 + this->dRand(-1*this->range, this->range);
       this->dsMap[x][y] = avg;
 
       if (x == 0)
@@ -84,21 +92,21 @@ void DiamondSquare::squareStep(int sideLength, int halfSide)
 void DiamondSquare::remapToFloats()
 {
   // Set all values between 0.0 and 1.0
-  this->dsMapFloat = initFloats2(this->mapSize, this->mapSize);
+  // this->dsMapFloat = initFloats2(this->mapSize, this->mapSize);
 
-  double min_ = getDoubles2Min(this->dsMap, this->mapSize, this->mapSize);
-  double max_ = getDoubles2Max(this->dsMap, this->mapSize, this->mapSize);
+  float min_ = getFloats2Min(this->dsMap, this->mapSize, this->mapSize);
+  float max_ = getFloats2Max(this->dsMap, this->mapSize, this->mapSize);
   for (int i = 0; i < this->mapSize; i++)
   {
     for (int j = 0; j < this->mapSize; j++)
     {
-      this->dsMapFloat[i][j] = (float)((this->dsMap[i][j] - min_) / (max_ - min_));
+      this->dsMap[i][j] = (float)((this->dsMap[i][j] - min_) / (max_ - min_));
     }
   }
 }
 
-double DiamondSquare::dRand(double dMin, double dMax)
+float DiamondSquare::dRand(float dMin, float dMax)
 {
-  double d = (double)rand() / RAND_MAX;
+  float d = (float)rand() / RAND_MAX;
   return dMin + d * (dMax - dMin);
 }

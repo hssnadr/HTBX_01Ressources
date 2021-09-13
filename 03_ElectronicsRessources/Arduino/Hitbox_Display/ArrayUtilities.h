@@ -17,6 +17,8 @@ float sumFloats(float *array_, int size_);
 float getFloatsMaxIndex(float *array_, int size_);
 
 float ** initFloats2(int rows_, int cols_);
+float getFloats2Min(float **array_, int rows_, int cols_);
+float getFloats2Max(float **array_, int rows_, int cols_);
 
 double ** initDoubles2(int rows_, int cols_);
 double getDoubles2Min(double ** array_, int rows_, int cols_);

@@ -91,7 +91,6 @@ void setup() {
   leds.show();
 
   timerClouds0 = millis();
-  drawRGBClouds();
 }
 
 void loop() {
