@@ -21,29 +21,20 @@ MatrixTexture::~MatrixTexture()
   delete this->mapColor;
 }
 
-void MatrixTexture::setShadeMap(float ** mapShade_)
+void MatrixTexture::setShadeMap(float **mapShade_)
 {
   for (int i = 0; i < this->cols; i++)
   {
-    Serial.print(i);
-    Serial.print("\t");
     for (int j = 0; j < this->rows; j++)
     {
-      Serial.print(j);
-      Serial.print("\t");
-      this->mapShade[i][j] = mapShade_[i][j]; // update shade map
-      Serial.print(this->mapShade[i][j]);
-      Serial.print("\t");
+      this->mapShade[i][j] = mapShade_[i][j];                            // update shade map
       this->mapColor[i][j] = this->getShadedColor(this->mapShade[i][j]); // update color map
-      Serial.print(this->mapColor[i][j]);
-      Serial.print("\t");
     }
-    Serial.println("");
   }
-  Serial.println("setShadeMap 3");
 }
 
-int MatrixTexture::getShadedColor(float shade_) {
+int MatrixTexture::getShadedColor(float shade_)
+{
   int red_ = getRed(this->color);
   int green_ = getGreen(this->color);
   int blue_ = getBlue(this->color);
@@ -87,12 +78,14 @@ void MatrixTexture::update()
       }
     }
 
-    if (ellaps_ >= PI / 2.) {
+    if (ellaps_ >= PI / 2.)
+    {
       this->isShine = false;
     }
   }
 }
 
-int MatrixTexture::getColorPoint(int indRow_, int indCol_) {
+int MatrixTexture::getColorPoint(int indRow_, int indCol_)
+{
   return this->mapColor[indRow_][indCol_];
 }

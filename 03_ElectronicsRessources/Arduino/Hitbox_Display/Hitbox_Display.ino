@@ -7,6 +7,14 @@
 #include <OctoWS2811.h> // reference: http://www.pjrc.com/teensy/td_libs_OctoWS2811.html
 
 //--------------------------------
+//---------- RAM MONITOR ---------
+//--------------------------------
+#include <cstdint>
+#include "RamMonitor.h"
+RamMonitor ram;
+uint32_t   reporttime;
+
+//--------------------------------
 //---------- LED PANNEL ----------
 //--------------------------------
 // Leds configuration
@@ -82,6 +90,11 @@ long timerClouds0;
 //--------------------
 
 void setup() {
+  // Initialize ram monotoring
+  ram.initialize();  
+  while(!Serial);
+  reporttime = millis();
+  
   // Initialize serial communication
   Serial.begin(38400);
   timerSaveScreen0 = millis();
@@ -95,6 +108,16 @@ void setup() {
 
 void loop() {
   //--------------------------------
+  //---------- RAM MONITOR ---------
+  //--------------------------------
+  uint32_t time = millis();
+  if((time - reporttime) > 2000) {
+    reporttime = time;
+    report_ram();
+  };
+  ram.run();
+  
+  //--------------------------------
   //----- GET SERIAL MESSAGES ------
   //--------------------------------
   // Get serial messages
@@ -104,6 +127,8 @@ void loop() {
     do
     {
       buff[bufIndex] = (char)Serial.read(); // Collect incoming serial character into char array
+      String str_ = buff[bufIndex];
+      Serial.println(str_);
       if (buff[bufIndex] != -1) {
         bufIndex++;
       }
@@ -125,42 +150,42 @@ void loop() {
   //float speed_ = millis() / 2000;
   //myColor = getColorReference(cos(speed_) * 255, sin(speed_) * 255, (1 - cos(speed_)) * 255);
 
-  int speed_ = millis() / 250;
-  int curColIndex_ = speed_ % 4;
-  switch (curColIndex_) {
-    case 0:
-      myColor = BLUE;
-      break;
-    case 1:
-      myColor = GREEN;
-      break;
-    case 2:
-      myColor = RED;
-      break;
-    case 3:
-      myColor = YELLOW;
-      break;
-    default:
-      myColor = GREEN;
-      break;
-  }
+//  int speed_ = millis() / 250;
+//  int curColIndex_ = speed_ % 4;
+//  switch (curColIndex_) {
+//    case 0:
+//      myColor = BLUE;
+//      break;
+//    case 1:
+//      myColor = GREEN;
+//      break;
+//    case 2:
+//      myColor = RED;
+//      break;
+//    case 3:
+//      myColor = YELLOW;
+//      break;
+//    default:
+//      myColor = GREEN;
+//      break;
+//  }
 
 
   // SAVE SCREEN ANIMATION
-  if (millis() - timerSaveScreen0 > delSavModeActiv) {
-    isGrid = false ; // turn off grid
-    // saveScreenAnimation(myColor);
-  }
+//  if (millis() - timerSaveScreen0 > delSavModeActiv) {
+//    isGrid = false ; // turn off grid
+//    // saveScreenAnimation(myColor);
+//  }
 
   // -------------------------------------------
-  // TEST CLOUDS
-  int ellaps_ = millis() - timerClouds0;
-  if (ellaps_ > 2000) {
-    // setMapDiamondSquares();
-    timerClouds0 = millis();
-  }
-  float speed2_ = abs(sin(PI * ellaps_ / 2000.));
-  // drawDiamondSquares(speed2_);
+//  // TEST CLOUDS
+//  int ellaps_ = millis() - timerClouds0;
+//  if (ellaps_ > 2000) {
+//    // setMapDiamondSquares();
+//    timerClouds0 = millis();
+//  }
+//  float speed2_ = abs(sin(PI * ellaps_ / 2000.));
+//  // drawDiamondSquares(speed2_);
     
   // -------------------------------------------
 

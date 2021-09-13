@@ -15,7 +15,8 @@ RGBClouds::RGBClouds(int *colors_, int nTexture_, int rows_, int cols_)
     Serial.print(this->nTexture);
     Serial.println("");
     this->textures.push_back(new MatrixTexture(colors_[i], this->rows, this->cols));
-    this->initCloudMap(*this->textures[i]);
+    // this->initCloudMap(*this->textures[i]);
+    Serial.println("still there?");
   }
 }
 
@@ -65,11 +66,23 @@ void RGBClouds::initCloudMap(MatrixTexture &texture_)
   Serial.println("waiting OK 2");
   DiamondSquare dsMap_(map0_, sizeDS_);
 
-  float **map_;
-  map_ = dsMap_.processMap();
-  texture_.setShadeMap(map_); // update texture shade map
+  // printRamUsage(); // RAM MONITOR
 
-  Serial.print("OK");
+  // Delete temp maps
+//  for (int i = 0; i < sizeDS_; i++)
+//  {
+//    delete map0_[i];
+//  }
+//  delete map0_;
+
+  // float **map_;
+  // map_ = dsMap_.processMap();
+  map0_ = dsMap_.processMap();
+  
+  // texture_.setShadeMap(map_); // update texture shade map
+  texture_.setShadeMap(map0_); // update texture shade map
+
+  Serial.print("LK");
   Serial.print("\t");
   Serial.print("!!!");
   Serial.println("");
@@ -78,8 +91,8 @@ void RGBClouds::initCloudMap(MatrixTexture &texture_)
   for (int i = 0; i < sizeDS_; i++)
   {
     delete map0_[i];
-    delete map_[i];
+    // delete map_[i];
   }
   delete map0_;
-  delete map_;
+  // delete map_;
 }

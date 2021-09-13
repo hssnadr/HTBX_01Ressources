@@ -1,16 +1,53 @@
-#include "RGBClouds.h"
+// #include "RGBClouds.h"
+#include "DiamondSquare.h"
+#include "MatrixTexture.h"
 
 void drawRGBClouds() {
-  int colorClouds[3] = {RED, BLUE, MAGENTA};
-  RGBClouds rgbClouds = RGBClouds(colorClouds, 3, ROWS, COLS);
-  rgbClouds.update();
-  for(int i=0; i<COLS; i++) {
-    for(int j=0; j<ROWS; j++) {
-      int indx_ = getPixIndex(i,j);
-      int color_ = rgbClouds.getColorPoint(i,j);
-      setPixColor(indx_, color_);
-    }
+  MatrixTexture mt_(RED, ROWS, COLS);
+  int n = 0;
+  int sizeDS_ = 0;
+  while (sizeDS_ < COLS)
+  {
+    n++;
+    sizeDS_ = pow(2, n) + 1; // required for DS algorithm
   }
+  float **map0_;
+  map0_ = initFloats2(sizeDS_, sizeDS_);
+  Serial.println("waiting OK 2");
+//  DiamondSquare dsMap_(map0_, sizeDS_);
+//  map0_ = dsMap_.processMap();
+  
+//  // texture_.setShadeMap(map_); // update texture shade map
+//  mt_.setShadeMap(map0_); // update texture shade map
+//
+//  Serial.print("YK");
+//  Serial.print("\t");
+//  Serial.print("!!!");
+//  Serial.println("");
+//
+  // Delete temp maps
+  for (int i = 0; i < sizeDS_; i++)
+  {
+    delete map0_[i];
+    // delete map_[i];
+  }
+  delete map0_;
+
+  Serial.print("still there?");
+  Serial.flush();
+
+  // -------------------------------------------------
+  
+  // int colorClouds[3] = {RED, BLUE, MAGENTA};
+  // RGBClouds rgbClouds = RGBClouds(colorClouds, 3, ROWS, COLS);
+  // rgbClouds.update();
+  // for(int i=0; i<COLS; i++) {
+  //   for(int j=0; j<ROWS; j++) {
+  //     int indx_ = getPixIndex(i,j);
+  //     int color_ = rgbClouds.getColorPoint(i,j);
+  //     setPixColor(indx_, color_);
+  //   }
+  // }
 }
 
 // ------------------------------------------------------------------
