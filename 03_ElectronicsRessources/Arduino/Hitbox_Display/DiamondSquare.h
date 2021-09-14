@@ -2,6 +2,9 @@
   Based on: https://github.com/ROUKIEN/DiamondSquare
 */
 
+#ifndef _DIAMONDSQUARE_H_
+#define _DIAMONDSQUARE_H_
+
 #include <stdlib.h>
 #include <time.h>
 #include <unistd.h>
@@ -26,4 +29,7 @@ class DiamondSquare
     ~DiamondSquare();
 
     float ** processMap();
+    void destroy();
 };
+
+#endif

@@ -27,10 +27,21 @@ void MatrixTexture::setShadeMap(float **mapShade_)
   {
     for (int j = 0; j < this->rows; j++)
     {
-      this->mapShade[i][j] = mapShade_[i][j];                            // update shade map
-      this->mapColor[i][j] = this->getShadedColor(this->mapShade[i][j]); // update color map
+      Serial.print(i);
+      Serial.print("\t");
+      Serial.print(j);
+      Serial.println("");
+      // this->mapShade[i][j] = 5; // OK
+      // this->mapColor[i][j] = 453; // OK
+      // Serial.println(this->mapColor[i][j]); // OK
+      
+      Serial.println(mapShade_[i][j]);
+      
+//      this->mapShade[i][j] = mapShade_[i][j];                            // update shade map
+//      this->mapColor[i][j] = this->getShadedColor(this->mapShade[i][j]); // update color map
     }
   }
+  Serial.println("Here ok?");
 }
 
 int MatrixTexture::getShadedColor(float shade_)

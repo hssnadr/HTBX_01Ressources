@@ -88,11 +88,11 @@ void RGBClouds::initCloudMap(MatrixTexture &texture_)
   Serial.println("");
 
   // Delete temp maps
-  for (int i = 0; i < sizeDS_; i++)
-  {
-    delete map0_[i];
-    // delete map_[i];
-  }
-  delete map0_;
-  // delete map_;
+//  for (int i = 0; i < sizeDS_; i++)
+//  {
+//    delete map0_[i];
+//    // delete map_[i];
+//  }
+//  delete map0_;
+//  // delete map_;
 }

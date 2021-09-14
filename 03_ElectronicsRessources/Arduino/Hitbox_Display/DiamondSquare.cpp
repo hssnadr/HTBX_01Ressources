@@ -4,26 +4,27 @@
 
 #include "DiamondSquare.h"
 
-DiamondSquare::DiamondSquare(float **array_, int s)
+DiamondSquare::DiamondSquare(float ** array_, int s)
 {
-  // Serial.println("Enter DS Constructor");
-  
-  // this->dsMap = array_;
+  Serial.println("Enter DS Constructor");
+
+  this->dsMap = array_;
   this->mapSize = s;
   this->range = 5;
 
-  /*
   Serial.print(this->dsMap[0][0]);
   Serial.print("\t");
   Serial.print(this->mapSize);
   Serial.print("\t");
   Serial.print(this->range);
   Serial.println("");
-  */
 }
 
 DiamondSquare::~DiamondSquare()
 {
+}
+
+void DiamondSquare::destroy() {
   //@TODO delete map
   for (int i = 0; i < this->mapSize; i++)
   {
@@ -61,10 +62,10 @@ void DiamondSquare::diamondStep(int sideLength, int halfSide)
     for (int y = (x + halfSide) % sideLength; y < this->mapSize - 1; y += sideLength)
     {
       float avg = this->dsMap[(x - halfSide + this->mapSize - 1) % (this->mapSize - 1)][y] +
-                   this->dsMap[(x + halfSide) % (this->mapSize - 1)][y] +
-                   this->dsMap[x][(y + halfSide) % (this->mapSize - 1)] +
-                   this->dsMap[x][(y - halfSide + this->mapSize - 1) % (this->mapSize - 1)];
-      avg /= 4.0 + this->dRand(-1*this->range, this->range);
+                  this->dsMap[(x + halfSide) % (this->mapSize - 1)][y] +
+                  this->dsMap[x][(y + halfSide) % (this->mapSize - 1)] +
+                  this->dsMap[x][(y - halfSide + this->mapSize - 1) % (this->mapSize - 1)];
+      avg /= 4.0 + this->dRand(-1 * this->range, this->range);
       this->dsMap[x][y] = avg;
 
       if (x == 0)
