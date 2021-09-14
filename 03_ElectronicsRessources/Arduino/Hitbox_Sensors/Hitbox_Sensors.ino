@@ -35,17 +35,20 @@ boolean registers[numOfRegisterPins];
 #define S0 8 // control pin used to root incoming analog signal
 #define S1 7 // ...
 #define S2 6
-#define S3 5 
+#define S3 5
 int controlPin[] = {S0, S1, S2, S3};
 #define numOfmuxChannel 16 // max number of analog signals rooted on each multiplexer
 int muxChannel[numOfmuxChannel][4] = {{0, 0, 0, 0}, {1, 0, 0, 0}, {0, 1, 0, 0},   // states control table: each combination correspond to one analog input (from 1 to 16)
-                                      {1, 1, 0, 0}, {0, 0, 1, 0}, {1, 0, 1, 0},
-                                      {0, 1, 1, 0}, {1, 1, 1, 0}, {0, 0, 0, 1},
-                                      {1, 0, 0, 1}, {0, 1, 0, 1}, {1, 1, 0, 1},
-                                      {0, 0, 1, 1}, {1, 0, 1, 1}, {0, 1, 1, 1},
-                                      {1, 1, 1, 1}};
+  {1, 1, 0, 0}, {0, 0, 1, 0}, {1, 0, 1, 0},
+  {0, 1, 1, 0}, {1, 1, 1, 0}, {0, 0, 0, 1},
+  {1, 0, 0, 1}, {0, 1, 0, 1}, {1, 1, 0, 1},
+  {0, 0, 1, 1}, {1, 0, 1, 1}, {0, 1, 1, 1},
+  {1, 1, 1, 1}
+};
 #define SIGPIN0 9 // analog pin receiving pressure data for 1st analog multiplexer (rows from 1 to 16)
 #define SIGPIN1 8 // analog pin receiving pressure data for 2nd analog multiplexer (rows from 17 to 24)
+
+float dataPpoint[24][24];
 
 void setup() {
   // Initialize communication
@@ -75,6 +78,12 @@ void setup() {
   digitalWrite(S1, LOW);
   digitalWrite(S2, LOW);
   digitalWrite(S3, LOW);
+
+  for (int i = 0; i < 24; i++) {
+    for (int j = 0; j < 24; j++) {
+      dataPpoint[i][j] = 0.0;
+    }
+  }
 }
 
 void loop() {
@@ -89,15 +98,15 @@ void loop() {
     // Write row reference on serial (zCCxAAAxAAAxAAAxAAA...xAAAq)
     Serial.print("z");
     Serial.printf("%02X", i); // (CC) two characters corresponding to the current column index in hexadecimal format
-    
+
     // Read electric potential on each points (rows) of the current columns
     for (int j = 0; j < ROWS; j++) {
       Serial.print("x"); // "x" used as separator
-      if(j < numOfmuxChannel){
+      if (j < numOfmuxChannel) {
         Serial.printf("%03X", readMux(SIGPIN0, j));                 // (AAA) read and write analog value from the analog multiplexer
       }
-      else{
-        Serial.printf("%03X", readMux(SIGPIN1, j%numOfmuxChannel)); // (AAA) use the second analog multiplexer for rows out of range from the first one
+      else {
+        Serial.printf("%03X", readMux(SIGPIN1, j % numOfmuxChannel)); // (AAA) use the second analog multiplexer for rows out of range from the first one
       }
     }
     Serial.print('q');     // "q" used as end line character
@@ -114,10 +123,10 @@ void loop() {
 
   // Format and write data on serial: aXXXcYYYcZZZq (with XXX acceleration X written on 3 characters in hexadecimal, YYY acceleration Y...)
   Serial.print("a");                                    // a
-  Serial.printf("%03X", (int)((ax+32768)*4095/65536.)); // XXX
+  Serial.printf("%03X", (int)((ax + 32768) * 4095 / 65536.)); // XXX
   Serial.print("c");                                    // c
-  Serial.printf("%03X", (int)((ay+32768)*4095/65536.)); // YYY
+  Serial.printf("%03X", (int)((ay + 32768) * 4095 / 65536.)); // YYY
   Serial.print("c");                                    // c
-  Serial.printf("%03X", (int)((az+32768)*4095/65536.)); // ZZZ
+  Serial.printf("%03X", (int)((az + 32768) * 4095 / 65536.)); // ZZZ
   Serial.print('q');                                    // q
 }

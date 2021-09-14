@@ -82,6 +82,6 @@ void getSerialCommand(char buff_[20]) {
     isHit = true ;
   }
   if(msg_ == "debug"){
-    drawRGBClouds();
+    isDebug = true;
   }
 }

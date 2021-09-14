@@ -12,7 +12,7 @@ class DiamondSquare
 {
   private:
     float ** dsMap;
-    float ** dsMapFloat;
+    // float ** dsMapFloat;
     int mapSize;
     int range;
     

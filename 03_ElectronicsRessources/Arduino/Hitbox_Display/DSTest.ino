@@ -11,10 +11,11 @@ void drawRGBClouds() {
     n++;
     sizeDS_ = pow(2, n) + 1; // required for DS algorithm
   }
+  sizeDS_ = pow(2, 3) + 1;
   float **map0_;
   map0_ = initFloats2(sizeDS_, sizeDS_);
-  Serial.println("waiting OK 2");
-//  DiamondSquare dsMap_(map0_, sizeDS_);
+  // Serial.println("waiting OK 2");
+  DiamondSquare dsMap_(map0_, sizeDS_);
 //  map0_ = dsMap_.processMap();
   
 //  // texture_.setShadeMap(map_); // update texture shade map
@@ -33,8 +34,8 @@ void drawRGBClouds() {
   }
   delete map0_;
 
-  Serial.print("still there?");
-  Serial.flush();
+//  Serial.print("still there?");
+//  Serial.flush();
 
   // -------------------------------------------------
   

@@ -7,12 +7,14 @@
 #include <OctoWS2811.h> // reference: http://www.pjrc.com/teensy/td_libs_OctoWS2811.html
 
 //--------------------------------
-//---------- RAM MONITOR ---------
+//----- RAM MONITOR + DEBUG ------
 //--------------------------------
 #include <cstdint>
 #include "RamMonitor.h"
 RamMonitor ram;
 uint32_t   reporttime;
+
+boolean isDebug = false;
 
 //--------------------------------
 //---------- LED PANNEL ----------
@@ -143,6 +145,11 @@ void loop() {
     }
   }
 
+  if(isDebug) {
+    isDebug = false;
+    drawRGBClouds();
+  }
+
   //--------------------------------
   //--------- ANIMATIONS -----------
   //--------------------------------
@@ -190,9 +197,9 @@ void loop() {
   // -------------------------------------------
 
   // GRID ANIMATION
-  if (isGrid) {
-    grid(myColor);
-  }
+//  if (isGrid) {
+//    grid(myColor);
+//  }
 
   // END GAME ANIMATION
 //  if (millis() - timerEndGame0 < timeEndGame) {

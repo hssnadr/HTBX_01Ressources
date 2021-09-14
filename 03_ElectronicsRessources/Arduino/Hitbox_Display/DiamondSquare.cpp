@@ -6,18 +6,20 @@
 
 DiamondSquare::DiamondSquare(float **array_, int s)
 {
-  Serial.println("Enter DS Constructor");
+  // Serial.println("Enter DS Constructor");
   
-  this->dsMap = array_;
+  // this->dsMap = array_;
   this->mapSize = s;
   this->range = 5;
 
+  /*
   Serial.print(this->dsMap[0][0]);
   Serial.print("\t");
   Serial.print(this->mapSize);
   Serial.print("\t");
   Serial.print(this->range);
   Serial.println("");
+  */
 }
 
 DiamondSquare::~DiamondSquare()
@@ -26,10 +28,10 @@ DiamondSquare::~DiamondSquare()
   for (int i = 0; i < this->mapSize; i++)
   {
     delete this->dsMap[i];
-    delete this->dsMapFloat[i];
+    // delete this->dsMapFloat[i];
   }
   delete this->dsMap;
-  delete this->dsMapFloat;
+  // delete this->dsMapFloat;
 }
 
 float **DiamondSquare::processMap()
