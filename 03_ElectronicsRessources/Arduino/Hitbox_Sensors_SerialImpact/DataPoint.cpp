@@ -1,5 +1,6 @@
 #include "DataPoint.h"
 #include <math.h>
+#include <Arduino.h>
 
 DataPoint::DataPoint() {
     for(int i=0; i<NMEAN; i++) {
@@ -27,7 +28,8 @@ int DataPoint::getVal() {
 
     this->oldMean = mean_;
 
-    return val_;
+    // return val_;
+    return mean_;
 }
 
 int DataPoint::getCurMean() {

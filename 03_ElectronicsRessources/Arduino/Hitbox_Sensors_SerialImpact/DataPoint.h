@@ -1,7 +1,7 @@
 #ifndef _DATAPOINT_H_
 #define _DATAPOINT_H_
 
-#define NMEAN 5
+#define NMEAN 15
 
 class DataPoint
 {

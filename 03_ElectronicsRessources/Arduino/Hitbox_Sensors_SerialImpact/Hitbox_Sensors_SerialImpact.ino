@@ -50,19 +50,20 @@ boolean registers[numOfRegisterPins];
 int controlPin[] = {S0, S1, S2, S3};
 #define numOfmuxChannel 16                                                      // max number of analog signals rooted on each multiplexer
 int muxChannel[numOfmuxChannel][4] = {{0, 0, 0, 0}, {1, 0, 0, 0}, {0, 1, 0, 0}, // states control table: each combination correspond to one analog input (from 1 to 16)
-                                      {1, 1, 0, 0},
-                                      {0, 0, 1, 0},
-                                      {1, 0, 1, 0},
-                                      {0, 1, 1, 0},
-                                      {1, 1, 1, 0},
-                                      {0, 0, 0, 1},
-                                      {1, 0, 0, 1},
-                                      {0, 1, 0, 1},
-                                      {1, 1, 0, 1},
-                                      {0, 0, 1, 1},
-                                      {1, 0, 1, 1},
-                                      {0, 1, 1, 1},
-                                      {1, 1, 1, 1}};
+  {1, 1, 0, 0},
+  {0, 0, 1, 0},
+  {1, 0, 1, 0},
+  {0, 1, 1, 0},
+  {1, 1, 1, 0},
+  {0, 0, 0, 1},
+  {1, 0, 0, 1},
+  {0, 1, 0, 1},
+  {1, 1, 0, 1},
+  {0, 0, 1, 1},
+  {1, 0, 1, 1},
+  {0, 1, 1, 1},
+  {1, 1, 1, 1}
+};
 #define SIGPIN0 9 // analog pin receiving pressure data for 1st analog multiplexer (rows from 1 to 16)
 #define SIGPIN1 8 // analog pin receiving pressure data for 2nd analog multiplexer (rows from 17 to 24)
 
@@ -122,6 +123,8 @@ void setup()
   }
   timeHit0 = millis();
   timeData0 = millis();
+
+  setupSerial1();
 }
 
 void loop()
@@ -187,28 +190,20 @@ void loop()
         yG_ += j * sensVal_ / 1024.;
         totG_ += sensVal_ / 1024.;
       }
-
-      // Serial.print(xG_);
-      // Serial.print("\t");
-      // Serial.print(yG_);
-      // Serial.print("\t");
-      // Serial.print(totG_);
-      // Serial.println("");
     }
   }
 
   dataCount++;
-  if(millis() - timeData0 > 1000) {
-    // Serial.println(1000 * dataCount/((float)delayOffHit));
+  if (millis() - timeData0 > 1000)
+  {
     Serial.println(dataCount);
     dataCount = 0;
     timeData0 = millis();
   }
 
-  if (millis() - timeHit0 < delayOffHit)
+  // TO CHANGE to totG_ > THRESHOLD !!!!!!!!!!
+  if (millis() - timeHit0 < delayOffHit && totG_ > 0)
   {
-    timeHit0 = millis();
-
     // Integrate barycentre data
     xG += xG_;
     yG += yG_;
@@ -216,10 +211,43 @@ void loop()
   }
   else
   {
-    // Calculate barycentre
-    xG = xG / totG; // get X coordinate of current impact
-    yG /= totG; // get Y coordinate of current impact
+    timeHit0 = millis(); // reset timer
+
+    if (totG > 0) {
+      // Compute barycentre
+      xG = xG / totG; // get X coordinate of current impact
+      yG = yG / totG;     // get Y coordinate of current impact
+      totG = 0;
+
+      int x_ = (int)(4095 * xG / COLS); // FFF = 4095
+      int y_ = (int)(4095 * yG / ROWS); // FFF = 4095
+
+      //      Serial.print("xG \t");
+      //      Serial.println(xG);
+      //      Serial.print("COLS \t");
+      //      Serial.println(COLS);
+      //    Serial.println(xG / COLS);
+      //    Serial.print("I"); // Impact
+      //    Serial.printf("%03X", x_);
+      //    Serial.print("x");
+      //    Serial.printf("%03X", y_);
+      //    Serial.println("");
+
+      char strBuff[8];
+      sprintf (strBuff, "I%03Xx%03X", x_, y_);
+      //    Serial.println(strBuff);
+
+      String mess_ = "";
+      for (int i = 0; i < 8; i++) {
+        mess_ += strBuff[i];
+      }
+      sendToSerial1(mess_);
+
+      //    Serial.println("--------------");
+    }
   }
+
+  // delayMicroseconds(500);
 
   // Serial.print(xG);
   // Serial.print("\t");

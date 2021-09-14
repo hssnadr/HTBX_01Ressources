@@ -101,6 +101,8 @@ void setup() {
   Serial.begin(38400);
   timerSaveScreen0 = millis();
 
+  setupSerial1(); // initialize Serial1
+
   // Initialize led strips
   leds.begin();
   leds.show();
@@ -122,6 +124,7 @@ void loop() {
   //--------------------------------
   //----- GET SERIAL MESSAGES ------
   //--------------------------------
+  loopSerial1(); // Get message from Serial1
   // Get serial messages
   if (Serial.available() > 0) {
     // RECEIVE SERIAL MESSAGE
