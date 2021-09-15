@@ -1,4 +1,4 @@
-const byte numChars = 32;
+const byte numChars = 20;
 char rx1Chars[numChars];
 char tempChars[numChars];        // temporary array for use when parsing
 static byte charIndx = 0;
@@ -28,10 +28,17 @@ void loopSerial1() {
 
     newData = false;
   }
-}
 
-void setSerial1Action(String command_) {
-  
+  if(charIndx == 9) {
+    switch(tempChars[0]) {
+      case 'I':
+        Serial.println("Serial 1 -> case I");
+        setImpact(tempChars);
+        break;
+      default:
+        Serial.println("default SERIAL 1");
+    }
+  }
 }
 
 void getRX1message() {

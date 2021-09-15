@@ -219,11 +219,16 @@ void loop()
       yG = yG / totG;     // get Y coordinate of current impact
       totG = 0;
 
+//      // Case mean val
       int x_ = (int)(4095 * xG / COLS); // FFF = 4095
       int y_ = (int)(4095 * yG / ROWS); // FFF = 4095
 
-      //      Serial.print("xG \t");
-      //      Serial.println(xG);
+      // Case deriv mean val
+//        float x_ = atan(xG
+//        float y_ = (int)(4095 * yG / ROWS); // FFF = 4095
+
+      Serial.print("xG \t");
+      Serial.println(xG);
       //      Serial.print("COLS \t");
       //      Serial.println(COLS);
       //    Serial.println(xG / COLS);

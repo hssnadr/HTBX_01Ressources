@@ -25,5 +25,5 @@ void setImpact(char command_[20]) {
   Serial.print(mmY_);
   Serial.println();
 
-  // drawFillCircle(int cx_, int cy_, int r_,  int c_ );
+  drawFillCircle(mmX_, mmX_, 20, RED );
 }

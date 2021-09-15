@@ -28,8 +28,8 @@ int DataPoint::getVal() {
 
     this->oldMean = mean_;
 
-    // return val_;
-    return mean_;
+    return val_;
+    // return mean_;
 }
 
 int DataPoint::getCurMean() {
