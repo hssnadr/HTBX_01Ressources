@@ -93,10 +93,10 @@ long timerClouds0;
 
 void setup() {
   // Initialize ram monotoring
-  ram.initialize();  
-  while(!Serial);
+  ram.initialize();
+  while (!Serial);
   reporttime = millis();
-  
+
   // Initialize serial communication
   Serial.begin(38400);
   timerSaveScreen0 = millis();
@@ -115,12 +115,12 @@ void loop() {
   //---------- RAM MONITOR ---------
   //--------------------------------
   uint32_t time = millis();
-  if((time - reporttime) > 2000) {
+  if ((time - reporttime) > 2000) {
     reporttime = time;
     report_ram();
   };
   ram.run();
-  
+
   //--------------------------------
   //----- GET SERIAL MESSAGES ------
   //--------------------------------
@@ -144,11 +144,20 @@ void loop() {
       setPixelRGBColorFromSerial(buff);     // Get RGB color for a specific pixel
     }
     else {
-      getSerialCommand(buff);               // Get other messages for extra command
+      switch (buff[0]) {
+        case 'I' :
+          Serial.println("here I");
+          setImpact(buff);
+          break;
+        default :
+          Serial.println("default");
+          getSerialCommand(buff); // Get other messages for extra command
+          break;
+      }
     }
   }
 
-  if(isDebug) {
+  if (isDebug) {
     isDebug = false;
     drawRGBClouds();
   }
@@ -160,61 +169,61 @@ void loop() {
   //float speed_ = millis() / 2000;
   //myColor = getColorReference(cos(speed_) * 255, sin(speed_) * 255, (1 - cos(speed_)) * 255);
 
-//  int speed_ = millis() / 250;
-//  int curColIndex_ = speed_ % 4;
-//  switch (curColIndex_) {
-//    case 0:
-//      myColor = BLUE;
-//      break;
-//    case 1:
-//      myColor = GREEN;
-//      break;
-//    case 2:
-//      myColor = RED;
-//      break;
-//    case 3:
-//      myColor = YELLOW;
-//      break;
-//    default:
-//      myColor = GREEN;
-//      break;
-//  }
+  //  int speed_ = millis() / 250;
+  //  int curColIndex_ = speed_ % 4;
+  //  switch (curColIndex_) {
+  //    case 0:
+  //      myColor = BLUE;
+  //      break;
+  //    case 1:
+  //      myColor = GREEN;
+  //      break;
+  //    case 2:
+  //      myColor = RED;
+  //      break;
+  //    case 3:
+  //      myColor = YELLOW;
+  //      break;
+  //    default:
+  //      myColor = GREEN;
+  //      break;
+  //  }
 
 
   // SAVE SCREEN ANIMATION
-//  if (millis() - timerSaveScreen0 > delSavModeActiv) {
-//    isGrid = false ; // turn off grid
-//    // saveScreenAnimation(myColor);
-//  }
+  //  if (millis() - timerSaveScreen0 > delSavModeActiv) {
+  //    isGrid = false ; // turn off grid
+  //    // saveScreenAnimation(myColor);
+  //  }
 
   // -------------------------------------------
-//  // TEST CLOUDS
-//  int ellaps_ = millis() - timerClouds0;
-//  if (ellaps_ > 2000) {
-//    // setMapDiamondSquares();
-//    timerClouds0 = millis();
-//  }
-//  float speed2_ = abs(sin(PI * ellaps_ / 2000.));
-//  // drawDiamondSquares(speed2_);
-    
+  //  // TEST CLOUDS
+  //  int ellaps_ = millis() - timerClouds0;
+  //  if (ellaps_ > 2000) {
+  //    // setMapDiamondSquares();
+  //    timerClouds0 = millis();
+  //  }
+  //  float speed2_ = abs(sin(PI * ellaps_ / 2000.));
+  //  // drawDiamondSquares(speed2_);
+
   // -------------------------------------------
 
   // GRID ANIMATION
-//  if (isGrid) {
-//    grid(myColor);
-//  }
+  //  if (isGrid) {
+  //    grid(myColor);
+  //  }
 
   // END GAME ANIMATION
-//  if (millis() - timerEndGame0 < timeEndGame) {
-//    endGameAnimation(myColor);
-//  }
-//  else {
-//    // Switch to save mode after end game
-//    if (switchToSaveMode) {
-//      background(black);
-//      switchToSaveMode = false ;
-//    }
-//  }
+  //  if (millis() - timerEndGame0 < timeEndGame) {
+  //    endGameAnimation(myColor);
+  //  }
+  //  else {
+  //    // Switch to save mode after end game
+  //    if (switchToSaveMode) {
+  //      background(black);
+  //      switchToSaveMode = false ;
+  //    }
+  //  }
 
   // HIT DISPLAY
   // hitDisplay(magenta);

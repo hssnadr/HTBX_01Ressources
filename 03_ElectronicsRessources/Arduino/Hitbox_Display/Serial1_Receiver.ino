@@ -30,6 +30,10 @@ void loopSerial1() {
   }
 }
 
+void setSerial1Action(String command_) {
+  
+}
+
 void getRX1message() {
   static boolean recvInProgress_ = false;
   char rc_;
