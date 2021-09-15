@@ -2,11 +2,21 @@
 //---------------- GEOMETRIC SHAPES -------------------
 //-----------------------------------------------------
 void drawFillCircle(int cx_, int cy_, int r_,  int c_ ) {
+  Serial.print("Circle \t");
+  Serial.print(cx_);
+  Serial.print("\t");
+  Serial.print(cy_);
+  Serial.println("\t");
+  
   // Draw a circle: center (cx_, cy_) radius (r_) color (c_)
   for (int i = dwX * int((cx_ - r_) / float(dwX)); i <= dwX * int((cx_ + r_) / float(dwX)) + 1; i += dwX) {
-    for (int j = dhY * int((cy_ - r_) / float(dhY)); j <= dhY * int((cy_ + r_) / float(dhY)) + 1; j += dhY) {
-      if (pow(i - cx_, 2) + pow(j - cy_, 2) <= pow(r_, 2)) {
-        setPixColorXY(i, j, c_);
+    if (i >= 0 && i < widthPannel) {
+      for (int j = dhY * int((cy_ - r_) / float(dhY)); j <= dhY * int((cy_ + r_) / float(dhY)) + 1; j += dhY) {
+        if (j >= 0 && j < heightPannel) {
+          if (pow(i - cx_, 2) + pow(j - cy_, 2) <= pow(r_, 2)) {
+            setPixColorXY(i, j, c_);
+          }
+        }
       }
     }
   }
@@ -101,13 +111,13 @@ void drawThinSegment(int x0_, int y0_, float angle_, int len_, int c_) {
     // Get ax+b=y from angle
     float a_ = tan(angle_);
     for (int i = 0; i < len_; i += dwX) {
-      float x_ = i*cos(angle_);
-      setPixColorXY(x_+x0_, a_*x_ + y0_, c_);
+      float x_ = i * cos(angle_);
+      setPixColorXY(x_ + x0_, a_ * x_ + y0_, c_);
     }
   }
   else {
     for (int i = 0; i < len_; i += dhY) {
-      setPixColorXY(x0_, i*sin(angle_) + y0_, c_);
+      setPixColorXY(x0_, i * sin(angle_) + y0_, c_);
     }
   }
 }
@@ -122,24 +132,24 @@ void drawThinSegment(int x0_, int y0_, float angle_, int len_, int dx_, int c_) 
 }
 
 void drawRectangle(int x0_, int y0_, int w_, int h_, float angle_, int c_) {
-  for(int i=0; i<h_; i+=dwX) {
-    int dx0_ = x0_ - i*sin(angle_);
-    int dy0_ = y0_ + i*cos(angle_);
+  for (int i = 0; i < h_; i += dwX) {
+    int dx0_ = x0_ - i * sin(angle_);
+    int dy0_ = y0_ + i * cos(angle_);
     drawThinSegment(dx0_, dy0_, angle_, w_, c_);
   }
 }
 
-void drawRectangle(int x0_, int y0_, int w_, int h_, int dx_, int dy_, float angle_, int c_){
+void drawRectangle(int x0_, int y0_, int w_, int h_, int dx_, int dy_, float angle_, int c_) {
   /*
     dx_ = offset x before rotation
     dy_ = offset y before rotation
     example: use dx_ = w_/2. and dy_ = h_/2. to generate rectangle from its center
   */
-  
-  for(int i=0; i<h_; i+=dwX) {
+
+  for (int i = 0; i < h_; i += dwX) {
     int di_ = i - dy_;
-    int dx0_ = x0_ - di_*sin(angle_);
-    int dy0_ = y0_ + di_*cos(angle_);
+    int dx0_ = x0_ - di_ * sin(angle_);
+    int dy0_ = y0_ + di_ * cos(angle_);
     drawThinSegment(dx0_, dy0_, angle_, w_, dx_, c_);
   }
 }

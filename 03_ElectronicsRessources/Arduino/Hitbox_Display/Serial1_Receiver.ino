@@ -17,27 +17,32 @@ void setupSerial1() {
 
 void loopSerial1() {
   getRX1message();
+
   if (newData == true) {
     strcpy(tempChars, rx1Chars);
 
+    // Print received message
     String msg_ = "";
     for (int i = 0; i < charIndx; i++) {
       msg_ += (char)tempChars[i];
     }
     Serial.println(msg_);
 
-    newData = false;
-  }
-
-  if(charIndx == 9) {
-    switch(tempChars[0]) {
-      case 'I':
-        Serial.println("Serial 1 -> case I");
-        setImpact(tempChars);
-        break;
-      default:
-        Serial.println("default SERIAL 1");
+    // Trig command
+    if (charIndx == 8) {
+      switch (tempChars[0]) {
+        case 'I':
+          Serial.println("Serial 1 -> case I");
+          setImpact(tempChars);
+          break;
+        default:
+          Serial.println("default SERIAL 1");
+      }
     }
+
+    charIndx = 0;
+
+    newData = false;
   }
 }
 

@@ -16,8 +16,8 @@ void setImpact(char command_[20]) {
   Serial.print("\t");
   Serial.print(iy_);
 
-  int mmX_ = dwX * COLS * ix_; // coordinate X in millimetre
-  int mmY_ = dhY * ROWS * iy_;
+  int mmX_ = widthPannel * ix_; // coordinate X in millimetre
+  int mmY_ = heightPannel * iy_;
 
   Serial.print("\t");
   Serial.print(mmX_);
@@ -25,5 +25,6 @@ void setImpact(char command_[20]) {
   Serial.print(mmY_);
   Serial.println();
 
-  drawFillCircle(mmX_, mmX_, 20, RED );
+  background(BLACK0);
+  drawFillCircle(mmX_, mmY_, 50, RED);
 }

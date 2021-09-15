@@ -93,12 +93,16 @@ long timerClouds0;
 
 void setup() {
   // Initialize ram monotoring
-  ram.initialize();
-  while (!Serial);
-  reporttime = millis();
+//  ram.initialize();
+//  while (!Serial);
+//  reporttime = millis();
 
   // Initialize serial communication
   Serial.begin(38400);
+  if (Serial.available() > 0) {
+    Serial.clear();
+    delay(50);
+  }
   timerSaveScreen0 = millis();
 
   setupSerial1(); // initialize Serial1
@@ -114,12 +118,12 @@ void loop() {
   //--------------------------------
   //---------- RAM MONITOR ---------
   //--------------------------------
-  uint32_t time = millis();
-  if ((time - reporttime) > 2000) {
-    reporttime = time;
-    report_ram();
-  };
-  ram.run();
+//  uint32_t time = millis();
+//  if ((time - reporttime) > 2000) {
+//    reporttime = time;
+//    report_ram();
+//  };
+//  ram.run();
 
   //--------------------------------
   //----- GET SERIAL MESSAGES ------
@@ -132,8 +136,6 @@ void loop() {
     do
     {
       buff[bufIndex] = (char)Serial.read(); // Collect incoming serial character into char array
-      String str_ = buff[bufIndex];
-      Serial.println(str_);
       if (buff[bufIndex] != -1) {
         bufIndex++;
       }

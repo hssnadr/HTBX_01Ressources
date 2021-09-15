@@ -82,14 +82,18 @@ long timeData0;
 void setup()
 {
   // Initialize ram monotoring
-  ram.initialize();
-  while (!Serial)
-    ;
-  reporttime = millis();
+//  ram.initialize();
+//  while (!Serial)
+//    ;
+//  reporttime = millis();
 
   // Initialize communication
   Wire.begin();        // for MPU6050
   Serial.begin(38400); // for serial (to computer)
+  if (Serial.available() > 0) {
+    Serial.clear();
+    delay(50);
+  }
 
   // Initialize MPU6050 sensors
   delay(100);
@@ -233,12 +237,12 @@ void loop()
 
     //      // Case mean val
     int x_ = (int)(4095 * xG / COLS); // FFF = 4095
-    int y_ = (int)(4095 * yG / ROWS); // FFF = 4095
+    int y_ = (int)(4095 * (1 - yG / ROWS)); // FFF = 4095 + reverse Y axis for Teensy LED
 
     //      Serial.print("xG \t");
-    Serial.print(100.0*xG/COLS);
-    Serial.print("\t");
-    Serial.println(100.0*yG/ROWS);
+//    Serial.print(100.0 * xG / COLS);
+//    Serial.print("\t");
+//    Serial.println(100.0 * yG / ROWS);
     // Serial.println(totG);
     //      Serial.print("COLS \t");
     //      Serial.println(COLS);
@@ -249,15 +253,14 @@ void loop()
     //    Serial.printf("%03X", y_);
     //    Serial.println("");
 
-    //      char strBuff[8];
-    //      sprintf (strBuff, "I%03Xx%03X", x_, y_);
-    //    Serial.println(strBuff);
+    char strBuff[8];
+    sprintf (strBuff, "I%03Xx%03X", x_, y_);
 
-    //      String mess_ = "";
-    //      for (int i = 0; i < 8; i++) {
-    //        mess_ += strBuff[i];
-    //      }
-    //      sendToSerial1(mess_);
+    String mess_ = "";
+    for (int i = 0; i < 8; i++) {
+      mess_ += strBuff[i];
+    }
+    sendToSerial1(mess_);
 
     //    Serial.println("--------------");
 
@@ -267,11 +270,11 @@ void loop()
   }
   else {
     {
-    // Integrate barycentre data
-    xG += xG_;
-    yG += yG_;
-    totG += totG_;
-  }
+      // Integrate barycentre data
+      xG += xG_;
+      yG += yG_;
+      totG += totG_;
+    }
   }
 
   // delayMicroseconds(500);

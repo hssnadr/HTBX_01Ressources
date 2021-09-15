@@ -14,6 +14,8 @@ void sendToSerial1(String mess_) {
 }
 
 void sendTX1(String mess_) {
+  Serial.println(mess_);
+  
   Serial1.print("<");
   Serial1.print(mess_);
   Serial1.print(">");
