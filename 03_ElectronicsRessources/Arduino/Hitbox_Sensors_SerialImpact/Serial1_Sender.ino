@@ -10,7 +10,7 @@ void setupSerial1() {
 
 void sendToSerial1(String mess_) {
   sendTX1(mess_);
-  Serial.println(mess_);
+  // Serial.println(mess_);
 }
 
 void sendTX1(String mess_) {

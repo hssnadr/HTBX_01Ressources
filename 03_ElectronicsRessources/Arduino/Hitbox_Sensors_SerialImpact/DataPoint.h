@@ -1,7 +1,7 @@
 #ifndef _DATAPOINT_H_
 #define _DATAPOINT_H_
 
-#define NMEAN 15
+#define NMEAN 10
 
 class DataPoint
 {
@@ -10,16 +10,16 @@ class DataPoint
     
     int dataCollect[NMEAN];
     int curIndex = 0;
-    int curMean;
-    int oldMean;
+    float curMean;
+    float oldMean;
 
-    int getCurMean();
+    float getCurMean();
 
   public:
     DataPoint();
     ~DataPoint();
     void pushVal(int val_);
-    int getVal();
+    float getVal();
 };
 
 #endif /* _DATAPOINT_H_ */

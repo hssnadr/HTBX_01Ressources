@@ -71,8 +71,9 @@ DataPoint *dataPoints[COLS][ROWS];
 float xG = 0.0f;
 float yG = 0.0f;
 float totG = 0.0f;
+float oldTotG = 0.0f; // test
 long timeHit0;
-int delayOffHit = 50;
+int delayOffHit = 300;
 
 // Debug
 int dataCount = 0;
@@ -182,74 +183,95 @@ void loop()
   {
     for (int j = 0; j < ROWS; j++)
     {
-      int sensVal_ = dataPoints[i][j]->getVal();
+      float sensVal_ = dataPoints[i][j]->getVal();
+      if (i == 12 && j == 12) {
+        //        Serial.println(sensVal_);
+        //        Serial.print('\t');
+        //        float test = 0;
+        //        test += i * sensVal_ ;
+        //        Serial.println(test);
+      }
+
       // TO DO if(sensVal_ > threshold) {
-      if (sensVal_ > 0.0)
+      if (sensVal_ > 10)
       {
-        xG_ += i * sensVal_ / 1024.;
-        yG_ += j * sensVal_ / 1024.;
-        totG_ += sensVal_ / 1024.;
+        xG_ += i * sensVal_ ; // / 1024.;
+        yG_ += j * sensVal_ ; // / 1024.;
+        totG_ += sensVal_ ; // / 1024.;
       }
     }
   }
 
-  dataCount++;
-  if (millis() - timeData0 > 1000)
-  {
-    Serial.println(dataCount);
-    dataCount = 0;
-    timeData0 = millis();
-  }
+  //--------------------------------
+  //-------- DATA COUNTER ----------
+  //--------------------------------
+  //    dataCount++;
+  //    if (millis() - timeData0 > 1000)
+  //    {
+  //      Serial.println(dataCount);
+  //      dataCount = 0;
+  //      timeData0 = millis();
+  //    }
+
+  //   Serial.println(totG);
 
   // TO CHANGE to totG_ > THRESHOLD !!!!!!!!!!
-  if (millis() - timeHit0 < delayOffHit && totG_ > 0)
+
+  if (millis() - timeHit0 > delayOffHit && totG > 0)
   {
+    // Serial.println("GO!!!!!!!!!!!!!!!!!!!!!!!");
+    //     Serial.print("totG \t");
+    // Serial.println(totG);
+    // totG = oldTotG;
+
+
+    timeHit0 = millis(); // reset timer
+
+    // Compute barycentre
+    xG = xG / totG; // get X coordinate of current impact
+    yG = yG / totG;     // get Y coordinate of current impact
+
+    //      // Case mean val
+    int x_ = (int)(4095 * xG / COLS); // FFF = 4095
+    int y_ = (int)(4095 * yG / ROWS); // FFF = 4095
+
+    //      Serial.print("xG \t");
+    Serial.print(100.0*xG/COLS);
+    Serial.print("\t");
+    Serial.println(100.0*yG/ROWS);
+    // Serial.println(totG);
+    //      Serial.print("COLS \t");
+    //      Serial.println(COLS);
+    //    Serial.println(xG / COLS);
+    //    Serial.print("I"); // Impact
+    //    Serial.printf("%03X", x_);
+    //    Serial.print("x");
+    //    Serial.printf("%03X", y_);
+    //    Serial.println("");
+
+    //      char strBuff[8];
+    //      sprintf (strBuff, "I%03Xx%03X", x_, y_);
+    //    Serial.println(strBuff);
+
+    //      String mess_ = "";
+    //      for (int i = 0; i < 8; i++) {
+    //        mess_ += strBuff[i];
+    //      }
+    //      sendToSerial1(mess_);
+
+    //    Serial.println("--------------");
+
+    xG = 0.0f;
+    yG = 0.0f;
+    totG = 0.0f;
+  }
+  else {
+    {
     // Integrate barycentre data
     xG += xG_;
     yG += yG_;
     totG += totG_;
   }
-  else
-  {
-    timeHit0 = millis(); // reset timer
-
-    if (totG > 0) {
-      // Compute barycentre
-      xG = xG / totG; // get X coordinate of current impact
-      yG = yG / totG;     // get Y coordinate of current impact
-      totG = 0;
-
-//      // Case mean val
-      int x_ = (int)(4095 * xG / COLS); // FFF = 4095
-      int y_ = (int)(4095 * yG / ROWS); // FFF = 4095
-
-      // Case deriv mean val
-//        float x_ = atan(xG
-//        float y_ = (int)(4095 * yG / ROWS); // FFF = 4095
-
-      Serial.print("xG \t");
-      Serial.println(xG);
-      //      Serial.print("COLS \t");
-      //      Serial.println(COLS);
-      //    Serial.println(xG / COLS);
-      //    Serial.print("I"); // Impact
-      //    Serial.printf("%03X", x_);
-      //    Serial.print("x");
-      //    Serial.printf("%03X", y_);
-      //    Serial.println("");
-
-      char strBuff[8];
-      sprintf (strBuff, "I%03Xx%03X", x_, y_);
-      //    Serial.println(strBuff);
-
-      String mess_ = "";
-      for (int i = 0; i < 8; i++) {
-        mess_ += strBuff[i];
-      }
-      sendToSerial1(mess_);
-
-      //    Serial.println("--------------");
-    }
   }
 
   // delayMicroseconds(500);
