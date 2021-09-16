@@ -33,6 +33,7 @@ public:
     int height; // height of the led pannel in millimeters
     int res;          // led pannel resolution (= min(dwX, dhY))
 
+    void begin();
     void clear();
     void refresh();
     void drawSegment(int x0_, int y0_, float angle_, int len_, int color_);
@@ -63,6 +64,11 @@ NeopixelMatrix::NeopixelMatrix(OctoWS2811 *ledMatrix_, int rows_, int cols_, int
 
 NeopixelMatrix::~NeopixelMatrix()
 {
+}
+
+void NeopixelMatrix::begin() {
+    this->ledMatrix->begin();
+    this->ledMatrix->show();
 }
 
 void NeopixelMatrix::clear() {
