@@ -44,6 +44,9 @@ public:
     void setColor(int color_);
     void setScale(float scaleX_, float scaleY_);
 
+    int getWidth();
+    int getHeight();
+
     void moveTo(int x1_, float y1_, int time_);
     void scaleTo(float scaleX1_, float scaleY1_, int time_);
 
@@ -81,6 +84,14 @@ void ShapeRectangle::setColor(int color_)
 void ShapeRectangle::setScale(float scaleX_, float scaleY_){
     this->scaleX = scaleX_;
     this->scaleY = scaleY_;
+}
+
+int ShapeRectangle::getWidth(){
+    return this->width * this->scaleX;
+}
+
+int ShapeRectangle::getHeight(){
+    return this->height * this->scaleY;
 }
 
 void ShapeRectangle::update()

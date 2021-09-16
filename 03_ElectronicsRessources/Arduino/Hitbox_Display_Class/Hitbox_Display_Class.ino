@@ -1,9 +1,13 @@
 #include <Arduino.h>
 #include "global.h"
 #include "NeopixelUtilities.h"
-#include "ShapeRectangle.h"
+#include "SplitLineFollower.h"
 
+
+#include "ShapeRectangle.h"
 ShapeRectangle rectTest(30, 40, ledScreen.width/2., ledScreen.height/2.);
+
+SplitLineFollower sceneSplitLine();
 
 void setup() {
   Serial.begin(38400);

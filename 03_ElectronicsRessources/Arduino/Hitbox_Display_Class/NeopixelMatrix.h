@@ -17,7 +17,7 @@ private:
     int dwX; // width between pixels in millimeters
     int dhY; // height between pixels in millimeters
 
-    OctoWS2811 *ledMatrix;
+    OctoWS2811 *ledMatrix = nullptr;
     long timerRefresh0;
     int dTimeRefresh = 15;
 
