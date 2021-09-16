@@ -124,7 +124,7 @@ void drawThinSegment(int x0_, int y0_, float angle_, int len_, int c_) {
 
 void drawThinSegment(int x0_, int y0_, float angle_, int len_, int dx_, int c_) {
   /*
-    dx_ = offset, for example to generate the segment from the middle (with dx_ = len_/2.)
+    dx_ = offset, for example to generate the segment from the middle use: with dx_ = len_/2.
   */
   x0_ -= dx_ * cos(angle_);
   y0_ -= dx_ * sin(angle_);

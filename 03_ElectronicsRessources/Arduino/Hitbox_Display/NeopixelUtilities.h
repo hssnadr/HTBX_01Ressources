@@ -9,4 +9,5 @@ int getBlue(int color_);
 
 int colorMultiply(int color1_, int color2_);
 
+
 #endif
