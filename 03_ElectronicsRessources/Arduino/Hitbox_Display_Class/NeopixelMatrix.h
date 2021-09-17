@@ -31,7 +31,7 @@ public:
 
     int width;  // width of the led pannel in millimeters
     int height; // height of the led pannel in millimeters
-    int res;          // led pannel resolution (= min(dwX, dhY))
+    int res;    // led pannel resolution (= min(dwX, dhY))
 
     void begin();
     void clear();
@@ -66,22 +66,27 @@ NeopixelMatrix::~NeopixelMatrix()
 {
 }
 
-void NeopixelMatrix::begin() {
+void NeopixelMatrix::begin()
+{
     this->ledMatrix->begin();
     this->ledMatrix->show();
 }
 
-void NeopixelMatrix::clear() {
-    for(int i=0; i<this->nPix; i++) {
+void NeopixelMatrix::clear()
+{
+    for (int i = 0; i < this->nPix; i++)
+    {
         this->setPixColor(i, BLACK0);
     }
 }
 
-void NeopixelMatrix::refresh() {
-  if (millis() - this->timerRefresh0 >= this->dTimeRefresh) {
-    this->ledMatrix->show();
-    this->timerRefresh0 = millis();
-  }
+void NeopixelMatrix::refresh()
+{
+    if (millis() - this->timerRefresh0 >= this->dTimeRefresh)
+    {
+        this->ledMatrix->show();
+        this->timerRefresh0 = millis();
+    }
 }
 
 void NeopixelMatrix::setPixColor(int pix_, int color_)
@@ -115,22 +120,29 @@ void NeopixelMatrix::drawSegment(int x0_, int y0_, float angle_, int len_, int c
     /*
         * x0, y0: starting point coordinates
         * angle: orientation
-        * len: length
+        * len: length (+/- for direction)
     */
-    if (abs(cos(angle_)) > 0.001)
+    if (len_ != 0)
     {
-        float a_ = tan(angle_);
-        for (int i = 0; i < len_; i += this->res)
+        int direction_ = len_ / abs(len_); // get direction (if length < 0)
+        if (abs(cos(angle_)) > 0.001)
         {
-            float x_ = i * cos(angle_);
-            this->setPixColorXYmm(x_ + x0_, a_ * x_ + y0_, color_);
+            float a_ = tan(angle_);
+            for (int i = 0; i < abs(len_); i += this->res)
+            {
+                float x_ = i * cos(angle_);
+                x_ *= direction_;
+                this->setPixColorXYmm(x_ + x0_, a_ * x_ + y0_, color_);
+            }
         }
-    }
-    else
-    {
-        for (int i = 0; i < len_; i += this->res)
+        else
         {
-            this->setPixColorXYmm(x0_, i * sin(angle_) + y0_, color_);
+            for (int i = 0; i < len_; i += this->res)
+            {
+                float y_ = i * sin(angle_);
+                y_ *= direction_;
+                this->setPixColorXYmm(x0_, y_ + y0_, color_);
+            }
         }
     }
 }

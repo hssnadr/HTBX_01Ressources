@@ -7,15 +7,15 @@
 //---------- LED PANNEL ----------
 //--------------------------------
 // Leds configuration
-#define COLS 60                // total number of pixel columns
-#define ROWS 30                // total number of pixel rows
-#define nStrip 5               // number of led strips ensembles (one ensemble per teensy pin, see library examples for pin connections)
-#define nPix COLS*ROWS         // total number of leds
-#define nPixStrip nPix/nStrip  // number of pixel per strip
+#define COLS 60                 // total number of pixel columns
+#define ROWS 30                 // total number of pixel rows
+#define nStrip 5                // number of led strips ensembles (one ensemble per teensy pin, see library examples for pin connections)
+#define nPix COLS *ROWS         // total number of leds
+#define nPixStrip nPix / nStrip // number of pixel per strip
 
 // // Pannel dimensions
-#define dwX 16                 // width between pixels in millimeters
-#define dhY 35                 // height between pixels in millimeters
+#define dwX 16 // width between pixels in millimeters
+#define dhY 35 // height between pixels in millimeters
 // #define widthPannel COLS*dwX   // width of the led pannel in millimeters
 // #define heightPannel ROWS*dhY  // height of the led pannel in millimeters
 

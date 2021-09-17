@@ -2,8 +2,10 @@
 #define _SHAPE_RECT_H_
 
 #include <Arduino.h>
+#include <math.h>
 #include "global.h"
-// #include "NeopixelUtilities.h"
+#include "NeopixelUtilities.h"
+#include "MathUtilities.h"
 
 class ShapeRectangle
 {
@@ -13,24 +15,24 @@ private:
     float angle = 0.0f; // rad
     int x0;             // reference point X
     int y0;             // reference point Y
-    int offsetX;        // mm
-    int offsetY;        // mm
+    int offsetX = 1.0f; // mm
+    int offsetY = 1.0f; // mm
     float scaleX = 1.0f;
     float scaleY = 1.0f;
-    int color = BLACK0;
+    int color = GREEN;
 
     // moveTo() variables
     bool isMoving = false;
-    long timerMove0;
-    int dTimeMove;
+    unsigned long timerMove0;
+    unsigned int dTimeMove;
     int x1;
     int y1;
-    
+
     // scaleTo() variables
     bool isScaling = false;
     unsigned int dTimeScale;
     unsigned long timerScale0;
-    float scaleX1 = 1.0f; // scale to 
+    float scaleX1 = 1.0f; // scale to
     float scaleY1 = 1.0f; // scale to
 
     void drawRectangle();
@@ -46,6 +48,7 @@ public:
 
     int getWidth();
     int getHeight();
+    bool isInside(int x_, int y_);
 
     void moveTo(int x1_, float y1_, int time_);
     void scaleTo(float scaleX1_, float scaleY1_, int time_);
@@ -59,6 +62,8 @@ ShapeRectangle::ShapeRectangle(int width_, int height_, int x0_, int y0_)
     this->height = height_;
     this->x0 = x0_;
     this->y0 = y0_;
+
+    Serial.println("Rect created");
 }
 
 ShapeRectangle::~ShapeRectangle()
@@ -79,23 +84,47 @@ void ShapeRectangle::setAngle(float angle_)
 void ShapeRectangle::setColor(int color_)
 {
     this->color = color_;
+    Serial.print("Rect set color ");
+    Serial.println(this->color);
 }
 
-void ShapeRectangle::setScale(float scaleX_, float scaleY_){
+void ShapeRectangle::setScale(float scaleX_, float scaleY_)
+{
     this->scaleX = scaleX_;
     this->scaleY = scaleY_;
 }
 
-int ShapeRectangle::getWidth(){
+int ShapeRectangle::getWidth()
+{
     return this->width * this->scaleX;
 }
 
-int ShapeRectangle::getHeight(){
+int ShapeRectangle::getHeight()
+{
     return this->height * this->scaleY;
+}
+
+bool ShapeRectangle::isInside(int x_, int y_)
+{
+    bool isIn_ = false;
+
+    // // float rectCorner0_ = this.
+
+    // // Test on X direction
+    // float impact_[2] = {x_ - this->offsetX, y_ - this->offsetY};
+    // float vector_[2] = {cos(this->angle),sin(this->angle)};
+    // float *projectX_ = getProjectOnVector(impact_, vector_); // return  projection on axis X
+
+    // // Test on Y direction
+
+    // delete[] projectX_;
+    return isIn_;
 }
 
 void ShapeRectangle::update()
 {
+    Serial.print("Rect update x0 = ");
+    Serial.println(this->x0);
     if (this->isMoving)
     {
         if (millis() - this->timerMove0 < this->dTimeMove)
@@ -112,7 +141,8 @@ void ShapeRectangle::update()
         }
     }
 
-    if(this->isScaling) {
+    if (this->isScaling)
+    {
         if (millis() - this->timerScale0 < this->dTimeScale)
         {
             float r_ = (millis() - this->timerScale0) / (float)(this->dTimeScale);
@@ -133,18 +163,21 @@ void ShapeRectangle::update()
 void ShapeRectangle::drawRectangle()
 {
     // Apply scale
-    int width_ = this->width * this->scaleX;
-    int height_ = this->height * this->scaleY;
-    int offsetX_ = this->offsetX * this->scaleX;
-    int offsetY_ = this->offsetY * this->scaleY;
+    int scaleWidth_ = this->width * this->scaleX;
+    int scaleHeight_ = this->height * this->scaleY;
+    int scaleOffsetX_ = this->offsetX * this->scaleX;
+    int scaleOffsetY_ = this->offsetY * this->scaleY;
+
+    int direction_ = scaleHeight_ / abs(scaleHeight_); // height direction
+    //--> width direction managed into drawSegment() function
 
     // Draw rectangle
-    for (int i = 0; i < height_; i += ledScreen.res)
+    for (int i = 0; i < abs(scaleHeight_); i += ledScreen.res)
     {
-        int di_ = i - offsetY_;
-        int dx0_ = this->x0 - di_ * sin(this->angle);
-        int dy0_ = this->y0 + di_ * cos(this->angle);
-        ledScreen.drawSegmentOffset(dx0_, dy0_, this->angle, width_, offsetX_, this->color);
+        int di_ = i - scaleOffsetY_;
+        int dx0_ = this->x0 - di_ * sin(this->angle); // direction X managed into drawSegment() function
+        int dy0_ = this->y0 + di_ * cos(this->angle) * direction_;
+        ledScreen.drawSegmentOffset(dx0_, dy0_, this->angle, scaleWidth_, scaleOffsetX_, this->color);
     }
 }
 
