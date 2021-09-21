@@ -3,13 +3,11 @@
 
 #include <OctoWS2811.h> // reference: http://www.pjrc.com/teensy/td_libs_OctoWS2811.html
 #include "NeopixelUtilities.h"
+#include <math.h>
 
 class NeopixelMatrix
 {
 private:
-    int rows;
-    int cols;
-
     int nStrip;    // number of led strips ensembles (one ensemble per teensy pin, see library examples for pin connections)
     int nPix;      // total number of leds
     int nPixStrip; // number of pixel per strip
@@ -29,6 +27,8 @@ public:
     void setPixColorXYmm(int x_, int y_, int c_);
     int getPixIndex(int x_, int y_);
 
+    int rows;
+    int cols;
     int width;  // width of the led pannel in millimeters
     int height; // height of the led pannel in millimeters
     int res;    // led pannel resolution (= min(dwX, dhY))
@@ -36,8 +36,10 @@ public:
     void begin();
     void clear();
     void refresh();
+    void hLine(int row_, int colStart_, int colStop_, int color_);
     void drawSegment(int x0_, int y0_, float angle_, int len_, int color_);
     void drawSegmentOffset(int x0_, int y0_, float angle_, int len_, int dx_, int color_);
+    void drawCircle(int cx_, int cy_, int r_, int c_);
 };
 
 NeopixelMatrix::NeopixelMatrix(OctoWS2811 *ledMatrix_, int rows_, int cols_, int nStrip_, int dwX_, int dhY_)
@@ -115,6 +117,15 @@ int NeopixelMatrix::getPixIndex(int x_, int y_)
     return pix_;
 }
 
+void NeopixelMatrix::hLine(int row_, int colStart_, int colStop_, int color_)
+{
+    for (int i = colStart_; i < colStop_; i++)
+    {
+        int pix_ = this->getPixIndex(i, row_);
+        this->setPixColor(pix_, color_);
+    }
+}
+
 void NeopixelMatrix::drawSegment(int x0_, int y0_, float angle_, int len_, int color_)
 {
     /*
@@ -155,6 +166,27 @@ void NeopixelMatrix::drawSegmentOffset(int x0_, int y0_, float angle_, int len_,
     x0_ -= dx_ * cos(angle_);
     y0_ -= dx_ * sin(angle_);
     this->drawSegment(x0_, y0_, angle_, len_, color_);
+}
+
+void NeopixelMatrix::drawCircle(int cx_, int cy_, int r_, int c_)
+{
+    // Draw a circle: center (cx_, cy_) radius (r_) color (c_)
+    for (int i = cx_ - r_; i <= cx_ + r_; i += this->dwX)
+    {
+        if (i >= 0 && i < this->width)
+        {
+            for (int j = cy_ - r_; j <= cy_ + r_; j += dhY)
+            {
+                if (j >= 0 && j < this->height)
+                {
+                    if (pow(i - cx_, 2) + pow(j - cy_, 2) <= pow(r_, 2))
+                    {
+                        this->setPixColorXYmm(i, j, c_);
+                    }
+                }
+            }
+        }
+    }
 }
 
 #endif //  __NEOPIXEL_MATRIX_H_

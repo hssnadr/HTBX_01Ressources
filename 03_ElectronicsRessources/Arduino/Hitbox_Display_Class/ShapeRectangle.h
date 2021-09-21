@@ -48,7 +48,7 @@ public:
 
     int getWidth();
     int getHeight();
-    bool isInside(int x_, int y_);
+    // bool isInside(int x_, int y_);
 
     void moveTo(int x1_, float y1_, int time_);
     void scaleTo(float scaleX1_, float scaleY1_, int time_);
@@ -62,8 +62,6 @@ ShapeRectangle::ShapeRectangle(int width_, int height_, int x0_, int y0_)
     this->height = height_;
     this->x0 = x0_;
     this->y0 = y0_;
-
-    Serial.println("Rect created");
 }
 
 ShapeRectangle::~ShapeRectangle()
@@ -84,8 +82,6 @@ void ShapeRectangle::setAngle(float angle_)
 void ShapeRectangle::setColor(int color_)
 {
     this->color = color_;
-    Serial.print("Rect set color ");
-    Serial.println(this->color);
 }
 
 void ShapeRectangle::setScale(float scaleX_, float scaleY_)
@@ -104,6 +100,7 @@ int ShapeRectangle::getHeight()
     return this->height * this->scaleY;
 }
 
+/*
 bool ShapeRectangle::isInside(int x_, int y_)
 {
     bool isIn_ = false;
@@ -120,11 +117,10 @@ bool ShapeRectangle::isInside(int x_, int y_)
     // delete[] projectX_;
     return isIn_;
 }
+*/
 
 void ShapeRectangle::update()
 {
-    Serial.print("Rect update x0 = ");
-    Serial.println(this->x0);
     if (this->isMoving)
     {
         if (millis() - this->timerMove0 < this->dTimeMove)
