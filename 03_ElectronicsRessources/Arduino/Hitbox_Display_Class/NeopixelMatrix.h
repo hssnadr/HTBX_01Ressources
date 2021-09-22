@@ -143,7 +143,14 @@ void NeopixelMatrix::drawSegment(int x0_, int y0_, float angle_, int len_, int c
             {
                 float x_ = i * cos(angle_);
                 x_ *= direction_;
-                this->setPixColorXYmm(x_ + x0_, a_ * x_ + y0_, color_);
+                
+                int cooX_ = x_ + x0_;
+                int cooY_ = a_ * x_ + y0_;
+                if(cooX_ >= 0 && cooX_ <= this->width) {
+                    if(cooY_ >= 0 && cooY_ <= this->height) {
+                        this->setPixColorXYmm(cooX_, cooY_, color_);
+                    }
+                }
             }
         }
         else
