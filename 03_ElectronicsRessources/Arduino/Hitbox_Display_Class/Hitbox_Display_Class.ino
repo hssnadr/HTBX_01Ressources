@@ -18,26 +18,28 @@ void setup()
 
   // sceneDancHoriz = new DancingHorizontals();
 
-  // sceneSplitLine = new SplitLineFollower();
+  sceneSplitLine = new SplitLineFollower();
   // sceneSplitLine->begin();
 
-  sceneMovingRect = new MovingRect(WHITE255);
-  sceneMovingRect2 = new MovingRect(RED);
+  // sceneMovingRect = new MovingRect(WHITE255);
+  // sceneMovingRect2 = new MovingRect(RED);
 }
 
 void loop()
 {
   ledScreen.clear();
 
-  sceneMovingRect->update();
-  sceneMovingRect2->update();
+  // ledScreen.hLine(5, 30, 50, GREEN);
+
+  // sceneMovingRect->update();
+  // sceneMovingRect2->update();
 
   // sceneDancHoriz->update();
   
-  // sceneSplitLine->update();
+  sceneSplitLine->update();
   // sceneSplitLine.setImpact(10, 20); // test
 
-  Serial.println("-----");    // test
+  // Serial.println("-----");    // test
 
   ledScreen.refresh();
 }
