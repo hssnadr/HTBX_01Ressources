@@ -4,6 +4,10 @@
 #include <SD.h>
 #include <SerialFlash.h>
 
+#include "CollectionUtilities/IntsMovingMean.h"
+#include "CollectionUtilities/FloatsMovingMean.h"
+#include "CollectionUtilities/FloatsWindowRanger.h"
+
 // GUItool: begin automatically generated code
 AudioInputI2S i2s1;          //xy=139,91
 AudioMixer4 mixer1;          //xy=312,134
@@ -29,6 +33,10 @@ int curIndex = 0;
 float curMean = 0.0f;
 float oldMean = 0.0f;
 
+IntsMovingMean meanFFT(20);
+float curMeanFFT = 0.0f;
+float oldMeanFFT = 0.0f;
+
 #define WINDOW 100
 int indxWindw = 0;
 float minWindw = 1024;
@@ -38,12 +46,17 @@ float curMaxWindow = 100;
 float curMeanWindow = 50;
 // float oldRangeWindow = 512;
 
+FloatsWindowRanger fftFollower(100);
+
 float testIntegral = 0;
 
 #define Ntempo 4
 float tempoCollect[Ntempo];
 int curIndexTempo = 0;
 float curMeanTempoSec = 1000;
+
+
+
 
 float timerTempo0 = -1;
 
@@ -91,8 +104,6 @@ void loop()
     level[0] = fft1024.read(0);
     level[1] = fft1024.read(1);
     level[2] = fft1024.read(2, 3);
-    // curVal_ = level[2];
-
     level[3] = fft1024.read(4, 6);
     level[4] = fft1024.read(7, 10);
     level[5] = fft1024.read(11, 15);
@@ -116,6 +127,7 @@ void loop()
 
     curVal_ *= 100;
 
+    //-----------------------------------------------------------------------
     // update index
     if (curIndex < N && curIndex >= 0)
     {
@@ -134,6 +146,13 @@ void loop()
       curMean += dataCollect[i];
     }
     curMean /= N;
+    //-----------------------------------------------------------------------
+    // REPLACE WITH
+    meanFFT.pushVal(curVal_);
+    curMeanFFT = meanFFT.getMovingMean();
+
+    //-----------------------------------------------------------------------
+
 
     // update window
     if (indxWindw < WINDOW)
@@ -160,6 +179,12 @@ void loop()
       minWindw = 1024;
       maxWindw = -1;
     }
+
+    //-----------------------------------------------------------------------
+    // REPLACE WITH
+    fftFollower.pushVal(curMeanFFT);
+    curMeanWindow = fftFollower.minWindow + 0.75*(fftFollower.maxWindow-fftFollower.minWindow);
+    //-----------------------------------------------------------------------
 
     bool isTrigTemp_ = (curMean > curMeanWindow && oldMean < curMeanWindow);
 

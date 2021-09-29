@@ -1,14 +1,16 @@
 #include <Arduino.h>
 #include "global.h"
-#include "NeopixelUtilities.h"
-#include "SplitLineFollower.h"
-#include "DancingHorizontals.h"
-#include "MovingRect.h"
+// #include "NeopixelUtilities.h"
+// #include "SplitLineFollower.h"
+// #include "DancingHorizontals.h"
+// #include "MovingRect.h"
 
-SplitLineFollower *sceneSplitLine;
-DancingHorizontals *sceneDancHoriz;
-MovingRect *sceneMovingRect;
-MovingRect *sceneMovingRect2;
+#include "_SHAPES/SimpleRectangle.h"
+
+// SplitLineFollower *sceneSplitLine;
+// DancingHorizontals *sceneDancHoriz;
+// MovingRect *sceneMovingRect;
+// MovingRect *sceneMovingRect2;
 
 float param1 = 0.0f;
 float param2 = 0.0f;
@@ -19,13 +21,22 @@ void setup()
   Serial.begin(38400);
   ledScreen.begin();
 
+  // ---------------------------
+  // TEST HERITAGE
+    delay(2000);
+    // SimpleRectangle *simpleRect; // test heritage
+    // simpleRect = new SimpleRectangle(12, 15, 56, 45, RED);
+    SimpleRectangle simpleRect(12, 15, 56, 45, RED);
+    simpleRect.update();
+  // ---------------------------
+
   // sceneDancHoriz = new DancingHorizontals();
 
   // sceneSplitLine = new SplitLineFollower();
   // sceneSplitLine->begin();
 
-  sceneMovingRect = new MovingRect(WHITE255);
-  sceneMovingRect2 = new MovingRect(RED);
+  // sceneMovingRect = new MovingRect(WHITE255);
+  // sceneMovingRect2 = new MovingRect(RED);
 
   setupSerial1(); // initialize Serial1
 }
@@ -52,15 +63,15 @@ void loop()
   ledScreen.clear();
 
   if(tempoTrigger) {
-    sceneMovingRect->trigAction();
+    // sceneMovingRect->trigAction();
     Serial.println("TRIG");
     tempoTrigger = false;
   }
 
-  sceneMovingRect2->controlAction(param1);
+  // sceneMovingRect2->controlAction(param1);
 
-  sceneMovingRect->update();
-  sceneMovingRect2->update();
+  // sceneMovingRect->update();
+  // sceneMovingRect2->update();
 
   
 
