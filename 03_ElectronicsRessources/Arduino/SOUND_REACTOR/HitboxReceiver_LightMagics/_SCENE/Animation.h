@@ -26,10 +26,12 @@ public:
 
 Animation::Animation()
 {
+    Serial.println("Constructor Animation");
 }
 
 Animation::~Animation()
 {
+    Serial.println("Destructor Animation");
 }
 
 void Animation::setRate(float rate_)

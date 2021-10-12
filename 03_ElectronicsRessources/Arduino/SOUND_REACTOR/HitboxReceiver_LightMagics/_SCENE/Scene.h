@@ -1,7 +1,7 @@
 #ifndef _SCENE_
 #define _SCENE_
 
-#include "../_SEQUENCER/Sequence.h"
+// #include "../_SEQUENCER/Sequence.h"
 
 class Scene
 {
@@ -11,6 +11,8 @@ public:
     Scene();
     ~Scene();
 
+    void update();
+
     void setTempoMs(int tempoMs_)
     {
         this->tempoMs = tempoMs_;
@@ -19,10 +21,16 @@ public:
 
 Scene::Scene()
 {
+    Serial.println("Constructor Scene");
 }
 
 Scene::~Scene()
 {
+    Serial.println("Destructor Scene");
+}
+
+void Scene::update() {
+    Serial.println("Scene update");
 }
 
 #endif

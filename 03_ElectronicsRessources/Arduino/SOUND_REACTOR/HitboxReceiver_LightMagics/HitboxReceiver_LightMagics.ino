@@ -6,6 +6,8 @@
 // #include "MovingRect.h"
 
 #include "_SHAPES/SimpleRectangle.h"
+#include "USER_ANIMATIONS/BarMovingHorizontal.h"
+#include "USER_SCENES/MyFirstScene.h"
 
 // SplitLineFollower *sceneSplitLine;
 // DancingHorizontals *sceneDancHoriz;
@@ -18,16 +20,45 @@ bool tempoTrigger = false;
 
 void setup()
 {
+  //--------------------------------------------------------
+  //                MIDI AND SERIAL SETUP
+  //--------------------------------------------------------
   Serial.begin(38400);
+  usbMIDI.setHandleNoteOn(myNoteOn);
+  usbMIDI.setHandleNoteOff(myNoteOff);
+  usbMIDI.setHandleControlChange(myControlChange);
+  usbMIDI.setHandleClock(myClock);
+  usbMIDI.setHandleStart(myStart);
+  usbMIDI.setHandleContinue(myContinue);
+  usbMIDI.setHandleStop(myStop);
+  
+  //--------------------------------------------------------
+  //                   LED SCREEN SETUP
+  //--------------------------------------------------------
   ledScreen.begin();
 
+
+  delay(200);
   // ---------------------------
   // TEST HERITAGE
-    delay(2000);
-    // SimpleRectangle *simpleRect; // test heritage
-    // simpleRect = new SimpleRectangle(12, 15, 56, 45, RED);
+    // delay(200);
+    // // SimpleRectangle *simpleRect; // test heritage
+    // // simpleRect = new SimpleRectangle(12, 15, 56, 45, RED);
     SimpleRectangle simpleRect(12, 15, 56, 45, RED);
-    simpleRect.update();
+    // simpleRect.update();
+    Serial.println("----");
+  // ---------------------------
+  // TEST ANIMATION
+  BarMovingHorizontal *myAnim;
+  myAnim = new BarMovingHorizontal();
+  delete myAnim;
+  Serial.println("----");
+  // ---------------------------
+  // TEST SCENE + HERITAGE
+  MyFirstScene *myScene;
+  myScene = new MyFirstScene();
+  delete myScene;
+  Serial.println("----");
   // ---------------------------
 
   // sceneDancHoriz = new DancingHorizontals();
@@ -39,10 +70,15 @@ void setup()
   // sceneMovingRect2 = new MovingRect(RED);
 
   setupSerial1(); // initialize Serial1
+  Serial.println("End setup()");
 }
 
 void loop()
 {
+  // Midi
+  usbMIDI.read();
+
+  // Serial 1
   loopSerial1(); // Get message from Serial1
 
   // ------------------------
