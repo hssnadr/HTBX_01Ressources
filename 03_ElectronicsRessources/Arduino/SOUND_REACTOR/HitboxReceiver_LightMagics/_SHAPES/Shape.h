@@ -39,6 +39,10 @@ public:
     void moveTo(int x1_, float y1_, int time_);
     void scaleTo(float scaleX1_, float scaleY1_, int time_);
 
+    bool getIsMoving(){
+        return this->isMoving;
+    };
+
     void update();
 };
 

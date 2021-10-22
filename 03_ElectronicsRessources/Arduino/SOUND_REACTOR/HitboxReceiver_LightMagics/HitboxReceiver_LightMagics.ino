@@ -5,8 +5,8 @@
 // #include "DancingHorizontals.h"
 // #include "MovingRect.h"
 
-#include "_SHAPES/SimpleRectangle.h"
-#include "USER_ANIMATIONS/BarMovingHorizontal.h"
+// #include "_SHAPES/SimpleRectangle.h"
+// #include "USER_ANIMATIONS/BarMovingUp.h""
 #include "USER_SCENES/MyFirstScene.h"
 
 // SplitLineFollower *sceneSplitLine;
@@ -138,4 +138,8 @@ void loop()
 void mainSetNote(byte channel_, byte note_, byte velocity_) {
   // Call by Midi.ino script
   scene1->setNote(channel_, note_, velocity_);
+}
+
+void mainStopNote(byte channel_, byte note_) {
+  scene1->stopNote(channel_, note_);
 }

@@ -24,6 +24,7 @@ public:
     ~NeopixelMatrix();
 
     void setPixColor(int pix_, int color_);
+    void setPixColor(int row_, int col_, int color_);
     void setPixColorXYmm(int x_, int y_, int c_);
     int getPixIndex(int x_, int y_);
 
@@ -94,6 +95,11 @@ void NeopixelMatrix::refresh()
 void NeopixelMatrix::setPixColor(int pix_, int color_)
 {
     this->ledMatrix->setPixel(pix_, color_); // Set color for one pixel using its index number
+}
+
+void NeopixelMatrix::setPixColor(int row_, int col_, int color_) {
+    int pix_ = this->getPixIndex(col_, row_);
+    this->setPixColor(pix_, color_);
 }
 
 void NeopixelMatrix::setPixColorXYmm(int x_, int y_, int color_)

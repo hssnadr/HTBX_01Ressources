@@ -30,6 +30,8 @@ void myNoteOff(byte channel_, byte note_, byte velocity_) {
   Serial.print(note_, DEC);
   Serial.print(", velocity_=");
   Serial.println(velocity_, DEC);
+
+  mainStopNote(channel_, note_);
 }
 
 void myControlChange(byte channel_, byte control, byte value) {

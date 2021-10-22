@@ -15,6 +15,13 @@ public:
     SimpleRectangle(int x_, int y_, int width_, int height_, int color_);
     ~SimpleRectangle();
 
+    float getWidth() {
+        return this->width * this->scaleX;
+    };
+    float getHeight() {
+        return this->height * this->scaleY;
+    };
+
     void update();
 };
 
