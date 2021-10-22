@@ -60,4 +60,12 @@ void Animation::setIntensity(float intensity_)
     this->intensity = intensity_;
 }
 
+void Animation::update() {
+    // define in children
+}
+
+void Animation::trigAnimation() {
+    // define in children
+}
+
 #endif

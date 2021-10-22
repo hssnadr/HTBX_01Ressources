@@ -19,19 +19,24 @@ public:
 BarMovingHorizontal::BarMovingHorizontal() : Animation(), simpleRect(0, 0, 10, ledScreen.rows, RED)
 {
     Serial.println("Constructor BarMovingHorizontal");
-    // int wRect_ = ledScreen.width;
-    // int hRect_ = ledScreen.height / 5;
-    // this->timerAnim = millis();
-    // this->color = color_;
-
-    // rectangle = new ShapeRectangle(wRect_, hRect_, 0, -hRect_);
-    // rectangle->setOffset(wRect_ / 2., hRect_ / 2.); // position from middle
-    // rectangle->setColor(this->color);
 }
 
 BarMovingHorizontal::~BarMovingHorizontal()
 {
     Serial.println("Destructor BarMovingHorizontal");
+}
+
+void BarMovingHorizontal::trigAnimation() {
+    Serial.println("BarMovingHorizontal::trigAnimation");
+    this->simpleRect.y = 0;
+    this->simpleRect.scaleY = this->intensity;
+    this->simpleRect.moveTo(0, ledScreen.rows, 500 * this->rate);
+}
+
+void BarMovingHorizontal::update() {
+    if(this->simpleRect.isMoving) {
+        this->simpleRect.update();
+    }
 }
 
 #endif

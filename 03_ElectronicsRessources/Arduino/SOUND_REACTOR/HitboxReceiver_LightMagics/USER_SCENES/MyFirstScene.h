@@ -11,6 +11,9 @@ private:
 public:
     MyFirstScene();
     ~MyFirstScene();
+
+    void setNote(byte channel_, byte note_, byte velocity_);
+    void update();
 };
 
 MyFirstScene::MyFirstScene() : Scene(), barMovHztl()
@@ -21,6 +24,21 @@ MyFirstScene::MyFirstScene() : Scene(), barMovHztl()
 MyFirstScene::~MyFirstScene()
 {
     Serial.println("Destructor MyFirstScene");
+}
+
+void MyFirstScene::setNote(byte channel_, byte note_, byte velocity_) {
+    switch(channel_) {
+        case 1:
+            this->barMovHztl.setIntensity(velocity_/127.0); // test
+            this->barMovHztl.setRate(this->tempoMs / 1000.); // test
+            this->barMovHztl.trigAnimation();
+        default:
+            break;
+    }
+}
+
+void MyFirstScene::update() {
+    this->barMovHztl.update();
 }
 
 #endif

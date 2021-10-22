@@ -30,17 +30,7 @@ SimpleRectangle::~SimpleRectangle()
 
 void SimpleRectangle::update()
 {
-    Serial.print("SimpleRect this->x = ");
-    Serial.println(this->x);
-
-    Shape::update(); // TEST OK
-
-    Serial.print("SimpleRect this->x = ");
-    Serial.println(this->x);
-    
-    Serial.println("SimpleRectangle Update");
-    Serial.print("ledScreen.cols = ");
-    Serial.println(ledScreen.cols);
+    Shape::update(); // update animation
     this->draw();
 }
 

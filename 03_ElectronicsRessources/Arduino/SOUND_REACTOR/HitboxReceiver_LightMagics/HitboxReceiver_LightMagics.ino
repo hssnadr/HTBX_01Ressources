@@ -14,6 +14,13 @@
 // MovingRect *sceneMovingRect;
 // MovingRect *sceneMovingRect2;
 
+bool isNote = false;
+byte channel = 0;
+byte note = 0;
+byte velocity = 0;
+
+MyFirstScene *scene1;
+
 float param1 = 0.0f;
 float param2 = 0.0f;
 bool tempoTrigger = false;
@@ -36,29 +43,27 @@ void setup()
   //                   LED SCREEN SETUP
   //--------------------------------------------------------
   ledScreen.begin();
+  
+  //--------------------------------------------------------
+  //                    SCENES SETUP
+  //--------------------------------------------------------
+  scene1 = new MyFirstScene();
 
 
-  delay(200);
   // ---------------------------
   // TEST HERITAGE
-    // delay(200);
-    // // SimpleRectangle *simpleRect; // test heritage
-    // // simpleRect = new SimpleRectangle(12, 15, 56, 45, RED);
-    SimpleRectangle simpleRect(12, 15, 56, 45, RED);
-    // simpleRect.update();
-    Serial.println("----");
+    // SimpleRectangle simpleRect(12, 15, 56, 45, RED);
+    // // simpleRect.update();
+    // Serial.println("----");
   // ---------------------------
   // TEST ANIMATION
-  BarMovingHorizontal *myAnim;
-  myAnim = new BarMovingHorizontal();
-  delete myAnim;
-  Serial.println("----");
+  // BarMovingHorizontal *myAnim;
+  // myAnim = new BarMovingHorizontal();
+  // delete myAnim;
+  // Serial.println("----");
   // ---------------------------
   // TEST SCENE + HERITAGE
-  MyFirstScene *myScene;
-  myScene = new MyFirstScene();
-  delete myScene;
-  Serial.println("----");
+  
   // ---------------------------
 
   // sceneDancHoriz = new DancingHorizontals();
@@ -75,6 +80,8 @@ void setup()
 
 void loop()
 {
+  ledScreen.clear();
+
   // Midi
   usbMIDI.read();
 
@@ -96,7 +103,20 @@ void loop()
   // ------------------------
   
 
-  ledScreen.clear();
+  //--------------------------------------------------------
+  //                    MIDI UPDATE
+  //--------------------------------------------------------
+  // if(isNote) {
+  //   scene1->setNote(channel, note, velocity);
+  //   isNote = false;
+  // }
+  
+  //--------------------------------------------------------
+  //                    SCENES UPDATE
+  //--------------------------------------------------------
+  scene1->update();
+
+  
 
   if(tempoTrigger) {
     // sceneMovingRect->trigAction();
@@ -105,18 +125,17 @@ void loop()
   }
 
   // sceneMovingRect2->controlAction(param1);
-
   // sceneMovingRect->update();
   // sceneMovingRect2->update();
-
-  
-
   // sceneDancHoriz->update();
-  
   // sceneSplitLine->update();
   // sceneSplitLine.setImpact(10, 20); // test
-
   // Serial.println("-----");    // test
 
   ledScreen.refresh();
+}
+
+void mainSetNote(byte channel_, byte note_, byte velocity_) {
+  // Call by Midi.ino script
+  scene1->setNote(channel_, note_, velocity_);
 }

@@ -6,29 +6,35 @@
 //----------------------------------------------------------------------------------------------------------------
 //----------------------------------------------------------------------------------------------------------------
 
-void myNoteOn(byte channel, byte note, byte velocity) {
+void myNoteOn(byte channel_, byte note_, byte velocity_) {
   // When using MIDIx4 or MIDIx16, usbMIDI.getCable() can be used
   // to read which of the virtual MIDI cables received this message.
   Serial.print("Note On, ch=");
-  Serial.print(channel, DEC);
+  Serial.print(channel_, DEC);
   Serial.print(", note=");
-  Serial.print(note, DEC);
-  Serial.print(", velocity=");
-  Serial.println(velocity, DEC);
+  Serial.print(note_, DEC);
+  Serial.print(", velocity_=");
+  Serial.println(velocity_, DEC);
+
+  // channel = channel_;
+  // note = note_;
+  // velocity = velocity_;
+  // isNote = true;
+  mainSetNote(channel_, note_, velocity_);
 }
 
-void myNoteOff(byte channel, byte note, byte velocity) {
+void myNoteOff(byte channel_, byte note_, byte velocity_) {
   Serial.print("Note Off, ch=");
-  Serial.print(channel, DEC);
+  Serial.print(channel_, DEC);
   Serial.print(", note=");
-  Serial.print(note, DEC);
-  Serial.print(", velocity=");
-  Serial.println(velocity, DEC);
+  Serial.print(note_, DEC);
+  Serial.print(", velocity_=");
+  Serial.println(velocity_, DEC);
 }
 
-void myControlChange(byte channel, byte control, byte value) {
+void myControlChange(byte channel_, byte control, byte value) {
   Serial.print("Control Change, ch=");
-  Serial.print(channel, DEC);
+  Serial.print(channel_, DEC);
   Serial.print(", control=");
   Serial.print(control, DEC);
   Serial.print(", value=");
