@@ -30,4 +30,12 @@ static OctoWS2811 leds(nPixStrip, displayMemory, drawingMemory, config); // led 
 
 static NeopixelMatrix ledScreen(&leds, ROWS, COLS, nStrip, dwX, dhY); // led screen
 
+//--------------------------------
+//------------ MIDI --------------
+//--------------------------------
+bool isNewTempo = false;
+int tempoMS;
+float tempoBPMUser;
+float  tempoBPMSynch;
+
 #endif

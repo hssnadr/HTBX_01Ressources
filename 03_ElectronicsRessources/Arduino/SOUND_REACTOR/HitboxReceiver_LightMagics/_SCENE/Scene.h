@@ -14,7 +14,13 @@ public:
     void setNote(byte channel_, byte note_, byte velocity_);
     void setTempoMs(int tempoMs_)
     {
+        Serial.print("Scenete::setTempoMs ");
+        Serial.println(tempoMS);
         this->tempoMs = tempoMs_;
+    }
+    int getTempoMs()
+    {
+        return this->tempoMs;
     }
     void update();
 };

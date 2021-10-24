@@ -38,23 +38,22 @@ void setup()
   usbMIDI.setHandleStart(myStart);
   usbMIDI.setHandleContinue(myContinue);
   usbMIDI.setHandleStop(myStop);
-  
+
   //--------------------------------------------------------
   //                   LED SCREEN SETUP
   //--------------------------------------------------------
   ledScreen.begin();
-  
+
   //--------------------------------------------------------
   //                    SCENES SETUP
   //--------------------------------------------------------
   scene1 = new MyFirstScene();
 
-
   // ---------------------------
   // TEST HERITAGE
-    // SimpleRectangle simpleRect(12, 15, 56, 45, RED);
-    // // simpleRect.update();
-    // Serial.println("----");
+  // SimpleRectangle simpleRect(12, 15, 56, 45, RED);
+  // // simpleRect.update();
+  // Serial.println("----");
   // ---------------------------
   // TEST ANIMATION
   // BarMovingHorizontal *myAnim;
@@ -63,7 +62,7 @@ void setup()
   // Serial.println("----");
   // ---------------------------
   // TEST SCENE + HERITAGE
-  
+
   // ---------------------------
 
   // sceneDancHoriz = new DancingHorizontals();
@@ -101,7 +100,6 @@ void loop()
   // }
   // Serial.println();
   // ------------------------
-  
 
   //--------------------------------------------------------
   //                    MIDI UPDATE
@@ -110,15 +108,22 @@ void loop()
   //   scene1->setNote(channel, note, velocity);
   //   isNote = false;
   // }
-  
+
   //--------------------------------------------------------
   //                    SCENES UPDATE
   //--------------------------------------------------------
+  if (isNewTempo && tempoMS != 0)
+  {
+    if (tempoMS != scene1->getTempoMs())
+    {
+      scene1->setTempoMs(tempoMS);
+      isNewTempo = false;
+    }
+  }
   scene1->update();
 
-  
-
-  if(tempoTrigger) {
+  if (tempoTrigger)
+  {
     // sceneMovingRect->trigAction();
     Serial.println("TRIG");
     tempoTrigger = false;
@@ -135,11 +140,13 @@ void loop()
   ledScreen.refresh();
 }
 
-void mainSetNote(byte channel_, byte note_, byte velocity_) {
+void mainSetNote(byte channel_, byte note_, byte velocity_)
+{
   // Call by Midi.ino script
   scene1->setNote(channel_, note_, velocity_);
 }
 
-void mainStopNote(byte channel_, byte note_) {
+void mainStopNote(byte channel_, byte note_)
+{
   scene1->stopNote(channel_, note_);
 }
