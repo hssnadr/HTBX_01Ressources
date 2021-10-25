@@ -12,7 +12,7 @@ public:
     BarMovingLeft();
     ~BarMovingLeft();
 
-    void trigAnimation();
+    void trigIn();
     void update();
 };
 
@@ -26,7 +26,7 @@ BarMovingLeft::~BarMovingLeft()
     Serial.println("Destructor BarMovingLeft");
 }
 
-void BarMovingLeft::trigAnimation()
+void BarMovingLeft::trigIn()
 {
     this->simpleRect.x = -this->simpleRect.getWidth();
     // this->simpleRect.scaleX = this->intensity;

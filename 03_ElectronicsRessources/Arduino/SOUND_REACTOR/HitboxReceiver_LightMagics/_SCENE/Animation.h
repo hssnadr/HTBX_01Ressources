@@ -20,7 +20,8 @@ public:
     void setRate(float rate_);
     void setIntensity(float intensity_);
 
-    void trigAnimation();
+    void trigIn();
+    void trigOut();
     void update();
 };
 
@@ -64,8 +65,14 @@ void Animation::update() {
     // define in children
 }
 
-void Animation::trigAnimation() {
+void Animation::trigIn() {
     // define in children
+    Serial.println("Animation::trigIn() undefined");
+}
+
+void Animation::trigOut() {
+    // define in children
+    Serial.println("Animation::trigOut() undefined");
 }
 
 #endif

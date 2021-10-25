@@ -12,7 +12,7 @@ public:
     BarMovingUp();
     ~BarMovingUp();
 
-    void trigAnimation();
+    void trigIn();
     void update();
 };
 
@@ -26,7 +26,7 @@ BarMovingUp::~BarMovingUp()
     Serial.println("Destructor BarMovingUp");
 }
 
-void BarMovingUp::trigAnimation()
+void BarMovingUp::trigIn()
 {
     this->simpleRect.y = -this->simpleRect.getHeight();
     this->simpleRect.scaleY = this->intensity;

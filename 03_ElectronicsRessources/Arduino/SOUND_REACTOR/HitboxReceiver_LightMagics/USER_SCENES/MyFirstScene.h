@@ -17,8 +17,8 @@ public:
     MyFirstScene();
     ~MyFirstScene();
 
-    void setNote(byte channel_, byte note_, byte velocity_);
-    void stopNote(byte channel_, byte note_);
+    void noteIn(byte channel_, byte note_, byte velocity_);
+    void noteOut(byte channel_, byte note_);
     void update();
 };
 
@@ -32,7 +32,7 @@ MyFirstScene::~MyFirstScene()
     Serial.println("Destructor MyFirstScene");
 }
 
-void MyFirstScene::setNote(byte channel_, byte note_, byte velocity_)
+void MyFirstScene::noteIn(byte channel_, byte note_, byte velocity_)
 {
     switch (channel_)
     {
@@ -41,18 +41,18 @@ void MyFirstScene::setNote(byte channel_, byte note_, byte velocity_)
         {
             this->barUp.setIntensity(velocity_ / 127.0); // test
             this->barUp.setRate(this->tempoMs / 1000.);  // test
-            this->barUp.trigAnimation();
+            this->barUp.trigIn();
         }
 
         if (note_ == 38)
         {
-            this->barLeft.trigAnimation();
+            this->barLeft.trigIn();
         }
         break;
 
     case 2:
         this->sparkles.setIntensity(velocity_ / 127.0);
-        this->sparkles.trigAnimation();
+        this->sparkles.trigIn();
         break;
 
     default:
@@ -60,12 +60,12 @@ void MyFirstScene::setNote(byte channel_, byte note_, byte velocity_)
     }
 }
 
-void MyFirstScene::stopNote(byte channel_, byte note_)
+void MyFirstScene::noteOut(byte channel_, byte note_)
 {
     switch (channel_)
     {
     case 2:
-        this->sparkles.stopAnimation();
+        this->sparkles.trigOut();
         break;
 
     default:

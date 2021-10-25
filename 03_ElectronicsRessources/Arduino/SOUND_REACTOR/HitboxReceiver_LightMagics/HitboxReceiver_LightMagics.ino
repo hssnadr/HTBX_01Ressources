@@ -143,10 +143,10 @@ void loop()
 void mainSetNote(byte channel_, byte note_, byte velocity_)
 {
   // Call by Midi.ino script
-  scene1->setNote(channel_, note_, velocity_);
+  scene1->noteIn(channel_, note_, velocity_);
 }
 
 void mainStopNote(byte channel_, byte note_)
 {
-  scene1->stopNote(channel_, note_);
+  scene1->noteOut(channel_, note_);
 }

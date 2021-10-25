@@ -2,6 +2,7 @@
 #define _ANIM_SPARKLES_
 
 #include "../_SCENE/Animation.h"
+#include "../_SHAPES/SimpleRectangle.h"
 
 class Sparkles : public Animation
 {
@@ -9,15 +10,15 @@ private:
     bool isAnim = false;
 
 public:
-    Sparkles(/* args */);
+    Sparkles();
     ~Sparkles();
 
-    void trigAnimation();
-    void stopAnimation();
+    void trigIn();
+    void trigOut();
     void update();
 };
 
-Sparkles::Sparkles(/* args */)
+Sparkles::Sparkles()
 {
 }
 
@@ -25,12 +26,12 @@ Sparkles::~Sparkles()
 {
 }
 
-void Sparkles::trigAnimation()
+void Sparkles::trigIn()
 {
     this->isAnim = true;
 }
 
-void Sparkles::stopAnimation()
+void Sparkles::trigOut()
 {
     this->isAnim = false;
 }
